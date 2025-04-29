@@ -7,8 +7,8 @@ import axios, {
 } from 'axios'
 import router from '@/router'
 import { useAuthStore } from '@/stores/userInfo'
-import { ERROR_CODES, ROUTE_PATH } from '@/const'
-import { HTTP_SETTING } from '@/settings'
+import { ERROR_CODES } from '@/const'
+import { HTTP_SETTING, ROUTES } from '@/settings'
 import { getUniqueId } from './str'
 
 const service: AxiosInstance = axios.create({
@@ -85,13 +85,13 @@ service.interceptors.response.use(
 
     switch (error.response?.status) {
       case ERROR_CODES.FORBIDDEN:
-        router.push(ROUTE_PATH.FORBIDDEN)
+        router.push(ROUTES.FORBIDDEN)
         break
       case ERROR_CODES.NOT_FOUND:
-        router.push(ROUTE_PATH.NOT_FOUND)
+        router.push(ROUTES.NOT_FOUND)
         break
       case ERROR_CODES.INTERNAL_SERVER_ERROR:
-        router.push(ROUTE_PATH.ERROR)
+        router.push(ROUTES.ERROR)
         break
       case ERROR_CODES.UNAUTHORIZED:
         if (!originalRequest._retry) {
@@ -103,12 +103,12 @@ service.interceptors.response.use(
             return service(originalRequest)
           } catch (refreshError) {
             authStore.logout()
-            router.push(ROUTE_PATH.LOGIN)
+            router.push(ROUTES.LOGIN)
             return Promise.reject(refreshError)
           }
         } else {
           authStore.logout()
-          router.push(ROUTE_PATH.LOGIN)
+          router.push(ROUTES.LOGIN)
           break
         }
     }

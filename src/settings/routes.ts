@@ -1,0 +1,59 @@
+import type { RouteRecordRaw } from 'vue-router'
+import Home from '@/views/HomeView.vue'
+
+class Routes {
+  static readonly home: RouteRecordRaw = {
+    path: '/',
+    name: 'Home',
+    component: Home,
+  }
+
+  static readonly about: RouteRecordRaw = {
+    path: '/about',
+    name: 'About',
+    component: () => import('@/views/AboutView.vue'),
+  }
+
+  static readonly login: RouteRecordRaw = {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/LoginView.vue'),
+  }
+
+  static readonly forbidden: RouteRecordRaw = {
+    path: '/forbidden',
+    name: 'Forbidden',
+    component: () => import('@/views/ForbiddenView.vue'),
+  }
+
+  static readonly notFound: RouteRecordRaw = {
+    path: '/not-found',
+    name: 'NotFound',
+    component: () => import('@/views/NotFoundView.vue'),
+  }
+
+  static readonly error: RouteRecordRaw = {
+    path: '/error',
+    name: 'Error',
+    component: () => import('@/views/ErrorView.vue'),
+  }
+
+  static readonly allRoutes: RouteRecordRaw[] = [
+    this.home,
+    this.about,
+    this.login,
+    this.forbidden,
+    this.notFound,
+    this.error,
+  ]
+}
+
+export default {
+  HOME: Routes.home,
+  ABOUT: Routes.about,
+  LOGIN: Routes.login,
+  FORBIDDEN: Routes.forbidden,
+  NOT_FOUND: Routes.notFound,
+  ERROR: Routes.error,
+  ALL_ROUTES: Routes.allRoutes,
+}
