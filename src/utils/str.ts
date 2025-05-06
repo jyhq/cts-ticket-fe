@@ -39,4 +39,20 @@ const getUniqueId = () => {
   return generator.generate()
 }
 
-export { getUniqueId }
+interface RePatternInstance {
+  p: RegExp
+  m: string
+}
+
+class RePattern {
+  public static readonly cnEnNum: RePatternInstance = {
+    p: /^[\u4e00-\u9fa5a-zA-Z0-9]]{3,}$/,
+    m: 'can only contain cn, en and num, length at least 3',
+  }
+  public static readonly password: RePatternInstance = {
+    p: /^(?=.*[!@#$%^&*])[\w!@#$%^&*]{8,}$/,
+    m: 'en and num, and at least one special char between !@#$%^&*, length at least 8',
+  }
+}
+
+export { getUniqueId, RePattern }

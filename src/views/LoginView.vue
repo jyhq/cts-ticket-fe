@@ -1,98 +1,100 @@
 <template>
-  <el-form
-    ref="ruleFormRef"
-    style="max-width: 600px"
-    :model="ruleForm"
-    status-icon
-    :rules="rules"
-    label-width="auto"
-    class="demo-ruleForm"
-  >
-    <el-form-item label="Password" prop="pass">
-      <el-input v-model="ruleForm.pass" type="password" autocomplete="off" />
-    </el-form-item>
-    <el-form-item label="Confirm" prop="checkPass">
-      <el-input v-model="ruleForm.checkPass" type="password" autocomplete="off" />
-    </el-form-item>
-    <el-form-item label="Age" prop="age">
-      <el-input v-model.number="ruleForm.age" />
-    </el-form-item>
-    <el-form-item>
-      <el-button type="primary" @click="submitForm(ruleFormRef)"> Submit </el-button>
-      <el-button @click="resetForm(ruleFormRef)">Reset</el-button>
-    </el-form-item>
-  </el-form>
+  <el-container>
+    <el-main style="padding-top: 30vh">
+      <el-form
+        ref="ruleFormRef"
+        style="width: 100%"
+        :model="ruleForm"
+        status-icon
+        :rules="rules"
+        size="large"
+      >
+        <el-row justify="center" class="my-form-item">
+          <el-col :xs="20" :sm="8"
+            ><el-form-item prop="user">
+              <el-input
+                v-model="ruleForm.user"
+                type="text"
+                autocomplete="on"
+                placeholder="username"
+              /> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row justify="center" class="my-form-item">
+          <el-col :xs="20" :sm="8"
+            ><el-form-item prop="pass">
+              <el-input
+                v-model="ruleForm.pass"
+                type="password"
+                autocomplete="off"
+                placeholder="password"
+              /> </el-form-item
+          ></el-col>
+        </el-row>
+        <el-row justify="center" class="my-form-item">
+          <el-col :xs="20" :sm="8"
+            ><el-form-item>
+              <el-button type="primary" @click="login()" style="width: 100%"> Submit </el-button>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form></el-main
+    >
+  </el-container>
 </template>
 
 <script lang="ts" setup>
 import { reactive, ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
+import { RePattern } from '@/utils/str'
 
 const ruleFormRef = ref<FormInstance>()
-
-const checkAge = (rule: unknown, value: unknown, callback: (error?: Error) => void) => {
-  if (!value) {
-    return callback(new Error('Please input the age'))
-  }
-  setTimeout(() => {
-    if (!Number.isInteger(value)) {
-      callback(new Error('Please input digits'))
-    } else {
-      if (Number(value) < 18) {
-        callback(new Error('Age must be greater than 18'))
-      } else {
-        callback()
-      }
-    }
-  }, 1000)
-}
-
-const validatePass = (rule: unknown, value: unknown, callback: (error?: Error) => void) => {
-  if (value === '') {
-    callback(new Error('Please input the password'))
-  } else {
-    if (ruleForm.checkPass !== '') {
-      if (!ruleFormRef.value) return
-      ruleFormRef.value.validateField('checkPass')
-    }
-    callback()
-  }
-}
-const validatePass2 = (rule: unknown, value: unknown, callback: (error?: Error) => void) => {
-  if (value === '') {
-    callback(new Error('Please input the password again'))
-  } else if (value !== ruleForm.pass) {
-    callback(new Error("Two inputs don't match!"))
-  } else {
-    callback()
-  }
-}
-
 const ruleForm = reactive({
+  user: '',
   pass: '',
-  checkPass: '',
-  age: '',
 })
-
 const rules = reactive<FormRules<typeof ruleForm>>({
-  pass: [{ validator: validatePass, trigger: 'blur' }],
-  checkPass: [{ validator: validatePass2, trigger: 'blur' }],
-  age: [{ validator: checkAge, trigger: 'blur' }],
+  user: [
+    {
+      required: true,
+      trigger: 'blur',
+      message: 'username is required',
+    },
+    {
+      pattern: RePattern.cnEnNum.p,
+      message: `username should comply with the rules: ${RePattern.cnEnNum.m}`,
+      trigger: 'blur',
+    },
+  ],
+  pass: [
+    {
+      required: true,
+      trigger: 'blur',
+      message: 'password is required',
+    },
+    {
+      pattern: RePattern.password.p,
+      message: `password should comply with the rules: ${RePattern.password.m}`,
+      trigger: 'blur',
+    },
+  ],
 })
-
-const submitForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.validate((valid) => {
+const login = () => {
+  if (!ruleFormRef.value) return
+  ruleFormRef.value.validate((valid) => {
     if (valid) {
       console.log('submit!')
+
+      // login api
     } else {
       console.log('error submit!')
     }
   })
 }
-
-const resetForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.resetFields()
-}
 </script>
+
+<style scoped>
+.my-form-item {
+  margin-bottom: 16px;
+}
+</style>
