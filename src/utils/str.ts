@@ -46,7 +46,7 @@ interface RePatternInstance {
 
 class RePattern {
   public static readonly cnEnNum: RePatternInstance = {
-    p: /^[\u4e00-\u9fa5a-zA-Z0-9]]{3,}$/,
+    p: /^[\u4e00-\u9fa5a-zA-Z0-9]{3,}$/,
     m: 'can only contain cn, en and num, length at least 3',
   }
   public static readonly password: RePatternInstance = {

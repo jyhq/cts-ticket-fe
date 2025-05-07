@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
-import { login, refreshToken } from '@/api/auth'
 import router from '@/router'
 import { sessionCache } from './cache'
-import { ROUTE_PATH } from '@/const'
+import { userApi } from '@/api/user'
+import { ROUTES } from '@/settings'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -13,7 +13,7 @@ export const useAuthStore = defineStore('auth', {
   actions: {
     async login(credentials: { username: string; password: string }) {
       try {
-        const { accessToken, refreshToken } = (await login(credentials)).data
+        const { accessToken, refreshToken } = (await userApi.login(credentials)).data
 
         this.accessToken = accessToken
         this.refreshToken = refreshToken
@@ -21,7 +21,7 @@ export const useAuthStore = defineStore('auth', {
         sessionCache.set('accessToken', accessToken)
         sessionCache.set('refreshToken', refreshToken)
 
-        router.push(ROUTE_PATH.HOME)
+        router.push(ROUTES.HOME.path)
       } catch (error) {
         throw error
       }
@@ -29,7 +29,7 @@ export const useAuthStore = defineStore('auth', {
 
     async refreshToken() {
       try {
-        const { accessToken } = (await refreshToken(this.refreshToken)).data
+        const { accessToken } = (await userApi.refreshToken(this.refreshToken)).data
 
         this.accessToken = accessToken
         sessionCache.set('accessToken', accessToken)
@@ -46,7 +46,7 @@ export const useAuthStore = defineStore('auth', {
       this.refreshToken = ''
       sessionCache.remove('accessToken')
       sessionCache.remove('refreshToken')
-      router.push(ROUTE_PATH.LOGIN)
+      router.push(ROUTES.LOGIN.path)
     },
   },
 })
