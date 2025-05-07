@@ -6,7 +6,7 @@ import { sleep } from '@/utils/time'
 async function login(params: LoginParams): Promise<LoginResponse> {
   let res = APIS.ERROR
   if (import.meta.env.DEV) {
-    sleep(10)
+    await sleep(3)
     if (
       params.username === APIS.LOGIN.params.username &&
       params.password === APIS.LOGIN.params.password

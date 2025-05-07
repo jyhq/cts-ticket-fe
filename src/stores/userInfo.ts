@@ -3,6 +3,7 @@ import router from '@/router'
 import { sessionCache } from './cache'
 import { userApi } from '@/api/user'
 import { ROUTES } from '@/settings'
+import { ElMessage } from 'element-plus'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -23,7 +24,7 @@ export const useAuthStore = defineStore('auth', {
 
         router.push(ROUTES.HOME.path)
       } catch (error) {
-        throw error
+        ElMessage.error('login failed')
       }
     },
 

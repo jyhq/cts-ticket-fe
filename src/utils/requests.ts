@@ -10,6 +10,7 @@ import { useAuthStore } from '@/stores/userInfo'
 import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING, ROUTES } from '@/settings'
 import { getUniqueId } from './str'
+import type { FileResponse, JsonResponse } from '@/types/response'
 
 const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -64,7 +65,7 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   (response: AxiosResponse) => {
     if (response.config.responseType === 'blob') {
-      const data = { file: response.data, filename: '' } as BlobResponse<unknown>
+      const data = { file: response.data, filename: '' } as FileResponse
       const filename = getDownFilename(response)
       if (filename) {
         data.filename = filename
@@ -72,7 +73,7 @@ service.interceptors.response.use(
       response.data = data
       // todo filename
     } else {
-      const data = response.data as JsonResponse<unknown>
+      const data = response.data as JsonResponse
       if (data.code !== ERROR_CODES.SUCCESS) {
         console.debug('error', data)
       }

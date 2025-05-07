@@ -16,7 +16,7 @@ class Apis {
     method: 'post',
     params: {
       username: 'admin',
-      password: '123456',
+      password: 'admin@123456',
     },
     successData: {
       code: 0,

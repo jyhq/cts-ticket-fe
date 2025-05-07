@@ -34,7 +34,9 @@
         <el-row justify="center" class="my-form-item">
           <el-col :xs="20" :sm="8"
             ><el-form-item>
-              <el-button type="primary" @click="login()" style="width: 100%"> Submit </el-button>
+              <el-button :disabled="isLocked" type="primary" @click="login()" style="width: 100%">
+                Submit
+              </el-button>
             </el-form-item>
           </el-col>
         </el-row>
@@ -48,6 +50,7 @@ import { reactive, ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { RePattern } from '@/utils/str'
 import { useAuthStore } from '@/stores/userInfo'
+import { useButtonLock } from '@/utils/lock'
 
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
@@ -80,19 +83,20 @@ const rules = reactive<FormRules<typeof ruleForm>>({
     },
   ],
 })
+const { isLocked, withButtonLock } = useButtonLock<[LoginParams], void>()
 const login = () => {
   if (!ruleFormRef.value) return
   ruleFormRef.value.validate((valid) => {
     if (valid) {
-      console.log('submit!')
+      console.debug('submit!')
       const params: LoginParams = {
         username: ruleForm.user,
         password: ruleForm.pass,
       }
       const authStore = useAuthStore()
-      authStore.login(params)
+      withButtonLock(authStore.login, params)
     } else {
-      console.log('error submit!')
+      console.debug('error submit!')
     }
   })
 }
