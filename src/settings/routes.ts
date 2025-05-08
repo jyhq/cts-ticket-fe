@@ -30,7 +30,8 @@ class Routes {
   }
 
   static readonly notFound: RouteRecordRaw = {
-    path: '/not-found',
+    path: '/:pathMatch(.*)*',
+
     name: 'NotFound',
     component: () => import('@/views/NotFoundView.vue'),
   }
@@ -55,8 +56,8 @@ class Routes {
     this.about,
     this.login,
     this.forbidden,
-    this.notFound,
     this.error,
+    this.notFound,
   ]
 
   static readonly protectedRoutes: RouteRecordRaw[] = [this.userManagement]
