@@ -8,9 +8,10 @@ import axios, {
 import router from '@/router'
 import { useAuthStore } from '@/stores/userInfo'
 import { ERROR_CODES } from '@/const'
-import { HTTP_SETTING, ROUTES } from '@/settings'
+import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
+import { Routes } from '@/settings/routes'
 
 const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -86,30 +87,30 @@ service.interceptors.response.use(
 
     switch (error.response?.status) {
       case ERROR_CODES.FORBIDDEN:
-        router.push(ROUTES.FORBIDDEN)
+        router.push(Routes.forbidden)
         break
       case ERROR_CODES.NOT_FOUND:
-        router.push(ROUTES.NOT_FOUND)
+        router.push(Routes.notFound)
         break
       case ERROR_CODES.INTERNAL_SERVER_ERROR:
-        router.push(ROUTES.ERROR)
+        router.push(Routes.error)
         break
       case ERROR_CODES.UNAUTHORIZED:
         if (!originalRequest._retry) {
           originalRequest._retry = true
 
           try {
-            const { accessToken } = await authStore.refreshToken()
+            const { accessToken } = await authStore.getAccessToken()
             originalRequest.headers.Authorization = `Bearer ${accessToken}`
             return service(originalRequest)
           } catch (refreshError) {
             authStore.logout()
-            router.push(ROUTES.LOGIN)
+            router.push(Routes.login)
             return Promise.reject(refreshError)
           }
         } else {
           authStore.logout()
-          router.push(ROUTES.LOGIN)
+          router.push(Routes.login)
           break
         }
     }

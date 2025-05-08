@@ -1,3 +1,4 @@
+import { Routes } from '@/settings/routes'
 import { z } from 'zod'
 
 const FileResponseSchema = z.object({
@@ -5,25 +6,58 @@ const FileResponseSchema = z.object({
   file: z.instanceof(Blob),
 })
 
-const JsonResponseSchema = <T extends z.ZodTypeAny>(dataSchema: T = z.any() as unknown as T) =>
+const JsonResponse = <T extends z.ZodTypeAny>(dataSchema: T = z.any() as unknown as T) =>
   z.object({
     code: z.number(),
     message: z.string(),
     data: dataSchema,
   })
 
-const LoginResponseSchema = JsonResponseSchema(
-  z.object({
-    accessToken: z.string(),
-    refreshToken: z.string(),
-  }),
-)
+const LoginDataSchema = z.object({
+  accessToken: z.string(),
+  refreshToken: z.string(),
+})
+
+const UserInfoSchema = z.object({
+  username: z.string(),
+  avatar: z.string().optional(),
+  roles: z.array(z.string()),
+})
+
+const RoleInfoSchema = z.object({
+  name: z.string(),
+  insidePermissions: z.array(z.enum(Routes.protectedRouteNames)),
+  outsidePermissions: z.array(z.string()),
+})
+
+const JsonResponseSchema = JsonResponse()
+const LoginResponseSchema = JsonResponse(LoginDataSchema)
+const UserInfoResponseSchema = JsonResponse(UserInfoSchema)
+const RoleInfoResponseSchema = JsonResponse(RoleInfoSchema)
 
 type FileResponse = z.infer<typeof FileResponseSchema>
-type JsonResponse<T extends z.ZodTypeAny = z.ZodAny> = z.infer<
-  ReturnType<typeof JsonResponseSchema<T>>
->
+type JsonResponse<T extends z.ZodTypeAny = z.ZodAny> = z.infer<ReturnType<typeof JsonResponse<T>>>
 type LoginResponse = z.infer<typeof LoginResponseSchema>
+type LoginData = z.infer<typeof LoginDataSchema>
+type UserInfoResponse = z.infer<typeof UserInfoResponseSchema>
+type UserInfo = z.infer<typeof UserInfoSchema>
+type RoleInfoResponse = z.infer<typeof RoleInfoResponseSchema>
+type RoleInfo = z.infer<typeof RoleInfoSchema>
 
-export { JsonResponseSchema, LoginResponseSchema, FileResponseSchema }
-export type { JsonResponse, LoginResponse, FileResponse }
+export {
+  JsonResponseSchema,
+  LoginResponseSchema,
+  FileResponseSchema,
+  UserInfoResponseSchema,
+  RoleInfoResponseSchema,
+}
+export type {
+  JsonResponse,
+  LoginResponse,
+  FileResponse,
+  UserInfoResponse,
+  UserInfo,
+  LoginData,
+  RoleInfoResponse,
+  RoleInfo,
+}

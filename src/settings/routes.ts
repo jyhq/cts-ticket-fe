@@ -6,6 +6,9 @@ class Routes {
     path: '/',
     name: 'Home',
     component: Home,
+    meta: {
+      requiresAuth: true,
+    },
   }
 
   static readonly about: RouteRecordRaw = {
@@ -38,7 +41,16 @@ class Routes {
     component: () => import('@/views/ErrorView.vue'),
   }
 
-  static readonly allRoutes: RouteRecordRaw[] = [
+  static readonly userManagement: RouteRecordRaw = {
+    path: '/userManagement',
+    name: 'userManagement',
+    component: () => import('@/views/UserManagementView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
+  }
+
+  static readonly baseRoutes: RouteRecordRaw[] = [
     this.home,
     this.about,
     this.login,
@@ -46,14 +58,12 @@ class Routes {
     this.notFound,
     this.error,
   ]
+
+  static readonly protectedRoutes: RouteRecordRaw[] = [this.userManagement]
+
+  static readonly protectedRouteNames = this.protectedRoutes.map(
+    (route) => route.name as string,
+  ) as [string, ...string[]]
 }
 
-export default {
-  HOME: Routes.home,
-  ABOUT: Routes.about,
-  LOGIN: Routes.login,
-  FORBIDDEN: Routes.forbidden,
-  NOT_FOUND: Routes.notFound,
-  ERROR: Routes.error,
-  ALL_ROUTES: Routes.allRoutes,
-}
+export { Routes }
