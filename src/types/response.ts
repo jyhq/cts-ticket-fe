@@ -52,12 +52,12 @@ export {
   RoleInfoResponseSchema,
 }
 export type {
+  FileResponse,
   JsonResponse,
   LoginResponse,
-  FileResponse,
+  LoginData,
   UserInfoResponse,
   UserInfo,
-  LoginData,
   RoleInfoResponse,
   RoleInfo,
 }
