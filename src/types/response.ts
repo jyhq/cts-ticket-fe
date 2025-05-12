@@ -1,4 +1,4 @@
-import { Routes } from '@/settings/routes'
+import { ProtectedRoutes } from '@/settings/routes'
 import { z } from 'zod'
 
 const FileResponseSchema = z.object({
@@ -26,7 +26,7 @@ const UserInfoSchema = z.object({
 
 const RoleInfoSchema = z.object({
   name: z.string(),
-  insidePermissions: z.array(z.enum(Routes.protectedRouteNames)),
+  insidePermissions: z.array(z.enum(ProtectedRoutes.getNames())),
   outsidePermissions: z.array(z.string()),
 })
 

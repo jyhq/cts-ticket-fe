@@ -54,7 +54,7 @@ async function getUserInfo(params: UserInfoParams): Promise<UserInfoResponse> {
   return UserInfoResponseSchema.parse(res)
 }
 
-async function getRoleInfo(params: UserInfoParams): Promise<RoleInfoResponse> {
+async function getRoleInfo(params: RoleInfoParams): Promise<RoleInfoResponse> {
   let res = APIS.ERROR
   if (import.meta.env.DEV) {
     await sleep(3)

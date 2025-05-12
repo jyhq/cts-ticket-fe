@@ -11,7 +11,7 @@ import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
-import { Routes } from '@/settings/routes'
+import { BasicRoutes } from '@/settings/routes'
 
 const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -87,13 +87,13 @@ service.interceptors.response.use(
 
     switch (error.response?.status) {
       case ERROR_CODES.FORBIDDEN:
-        router.push(Routes.forbidden)
+        router.push(BasicRoutes.forbidden)
         break
       case ERROR_CODES.NOT_FOUND:
-        router.push(Routes.notFound)
+        router.push(BasicRoutes.notFound)
         break
       case ERROR_CODES.INTERNAL_SERVER_ERROR:
-        router.push(Routes.error)
+        router.push(BasicRoutes.error)
         break
       case ERROR_CODES.UNAUTHORIZED:
         if (!originalRequest._retry) {
@@ -105,12 +105,12 @@ service.interceptors.response.use(
             return service(originalRequest)
           } catch (refreshError) {
             authStore.logout()
-            router.push(Routes.login)
+            router.push(BasicRoutes.login)
             return Promise.reject(refreshError)
           }
         } else {
           authStore.logout()
-          router.push(Routes.login)
+          router.push(BasicRoutes.login)
           break
         }
     }

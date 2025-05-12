@@ -1,18 +1,23 @@
 import './assets/main.css'
 
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 
 import App from './App.vue'
-import router from './router'
+import { UseRouter } from './router'
 
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
+import createGuard from './router/guard'
+import { setupStore, useStore } from './stores'
 
 const app = createApp(App)
 
-app.use(createPinia())
-app.use(router)
+setupStore(app)
+useStore()
+
+UseRouter.setupRouter(app)
+createGuard()
+
 app.use(ElementPlus)
 
 app.mount('#app')

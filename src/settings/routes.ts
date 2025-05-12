@@ -1,7 +1,23 @@
 import type { RouteRecordRaw } from 'vue-router'
 import Home from '@/views/HomeView.vue'
 
-class Routes {
+class RouteBase {
+  static getRouteByName(name: string): RouteRecordRaw {
+    return Object.values(this).find((route) => route instanceof Object && route.name === name)
+  }
+
+  static getAll(): RouteRecordRaw[] {
+    return Object.values(this).filter((route) => route instanceof Object)
+  }
+
+  static getNames(): [string, ...string[]] {
+    return Object.values(this)
+      .filter((route) => route instanceof Object && 'name' in route)
+      .map((route) => route.name) as [string, ...string[]]
+  }
+}
+
+class BasicRoutes extends RouteBase {
   static readonly home: RouteRecordRaw = {
     path: '/',
     name: 'Home',
@@ -29,42 +45,28 @@ class Routes {
     component: () => import('@/views/ForbiddenView.vue'),
   }
 
-  static readonly notFound: RouteRecordRaw = {
-    path: '/:pathMatch(.*)*',
-
-    name: 'NotFound',
-    component: () => import('@/views/NotFoundView.vue'),
-  }
-
   static readonly error: RouteRecordRaw = {
     path: '/error',
     name: 'Error',
     component: () => import('@/views/ErrorView.vue'),
   }
 
+  static readonly notFound: RouteRecordRaw = {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/views/NotFoundView.vue'),
+  }
+}
+
+class ProtectedRoutes extends RouteBase {
   static readonly userManagement: RouteRecordRaw = {
     path: '/userManagement',
     name: 'userManagement',
     component: () => import('@/views/UserManagementView.vue'),
     meta: {
-      requiresAuth: true,
+      // requiresAuth: true,
     },
   }
-
-  static readonly baseRoutes: RouteRecordRaw[] = [
-    this.home,
-    this.about,
-    this.login,
-    this.forbidden,
-    this.error,
-    this.notFound,
-  ]
-
-  static readonly protectedRoutes: RouteRecordRaw[] = [this.userManagement]
-
-  static readonly protectedRouteNames = this.protectedRoutes.map(
-    (route) => route.name as string,
-  ) as [string, ...string[]]
 }
 
-export { Routes }
+export { BasicRoutes, ProtectedRoutes }

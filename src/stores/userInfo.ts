@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
-import router from '@/router'
+import { UseRouter } from '@/router'
 import { localCache, sessionCache } from './cache'
 import { userApi } from '@/api/user'
 import { ElMessage } from 'element-plus'
 import type { UserInfo } from '@/types/response'
-import { Routes } from '@/settings/routes'
+import { BasicRoutes } from '@/settings/routes'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -12,16 +12,18 @@ export const useAuthStore = defineStore('auth', {
     refreshToken: localCache.get('refreshToken') || '',
     username: localCache.get('username') || '',
     userInfo: (localCache.get('userInfo') || null) as UserInfo | null,
+    lastUpdateTime: localCache.get('userLastUpdateTime') || 0,
   }),
 
   getters: {
     isAuthenticated: (state) => !!state.accessToken,
     isAdmin: (state) => state.userInfo?.roles?.includes('admin'),
-    getUserName: (state) => state.username || '',
+    isExpired: (state) => Date.now() - state.lastUpdateTime > 1000 * 60 * 30,
+    roles: (state) => state.userInfo?.roles || [],
   },
 
   actions: {
-    async login(credentials: { username: string; password: string }) {
+    async login(credentials: { username: string; password: string }): Promise<void> {
       try {
         const { accessToken, refreshToken } = (await userApi.login(credentials)).data
 
@@ -33,25 +35,28 @@ export const useAuthStore = defineStore('auth', {
         localCache.set('refreshToken', refreshToken)
         localCache.set('username', credentials.username)
 
-        router.push(Routes.home)
+        const userinfo = await this.getUserInfo()
+        if (!userinfo) {
+          ElMessage.error('get user info failed')
+          this.logout()
+          return
+        }
+        const router = UseRouter.getInstance().router
+        router.push(BasicRoutes.home)
       } catch (error) {
         ElMessage.error('login failed')
+        this.logout()
       }
     },
 
     async getUserInfo() {
       if (!this.accessToken) return
 
-      try {
-        const userinfo = (await userApi.getUserInfo(this.getUserName)).data
-        if (userinfo) {
-          this.userInfo = userinfo
-          localCache.set('userInfo', userinfo)
-        }
-      } catch (error) {
-        this.logout()
-        throw error
-      }
+      const userinfo = (await userApi.getUserInfo(this.username)).data
+      this.userInfo = userinfo
+      localCache.set('userInfo', userinfo)
+      localCache.set('userLastUpdateTime', Date.now())
+      return userinfo
     },
 
     async getAccessToken() {
@@ -68,25 +73,24 @@ export const useAuthStore = defineStore('auth', {
 
     async logout() {
       try {
-        const username = this.getUserName
+        const username = this.username
         if (username) {
           await userApi.logout(username)
         }
       } finally {
         this.clearAuth()
+        console.debug('logout')
       }
     },
 
     clearAuth() {
       this.accessToken = ''
       this.refreshToken = ''
-      this.userInfo = null
 
       sessionCache.remove('accessToken')
       localCache.remove('refreshToken')
-      localCache.remove('userInfo')
-
-      router.push(Routes.login)
+      const router = UseRouter.getInstance().router
+      router.push(BasicRoutes.login)
     },
   },
 })

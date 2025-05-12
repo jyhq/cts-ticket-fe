@@ -49,8 +49,8 @@
 import { reactive, ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { RePattern } from '@/utils/str'
-import { useAuthStore } from '@/stores/userInfo'
 import { useButtonLock } from '@/utils/lock'
+import { useStore } from '@/stores'
 
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
@@ -93,8 +93,7 @@ const login = () => {
         username: ruleForm.user,
         password: ruleForm.pass,
       }
-      const authStore = useAuthStore()
-      withButtonLock(authStore.login, params)
+      withButtonLock(useStore().login, params)
     } else {
       console.debug('error submit!')
     }
