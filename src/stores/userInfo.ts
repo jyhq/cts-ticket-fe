@@ -1,10 +1,8 @@
 import { defineStore } from 'pinia'
-import { UseRouter } from '@/router'
 import { localCache, sessionCache } from './cache'
 import { userApi } from '@/api/user'
 import { ElMessage } from 'element-plus'
 import type { UserInfo } from '@/types/response'
-import { BasicRoutes } from '@/settings/routes'
 import { STORE_KEYS } from '@/const'
 
 export default defineStore(STORE_KEYS.USER_STORE, {
@@ -25,29 +23,14 @@ export default defineStore(STORE_KEYS.USER_STORE, {
 
   actions: {
     async login(credentials: { username: string; password: string }): Promise<void> {
-      try {
-        const { accessToken, refreshToken } = (await userApi.login(credentials)).data
+      const { accessToken, refreshToken } = (await userApi.login(credentials)).data
+      this.accessToken = accessToken
+      this.refreshToken = refreshToken
+      this.username = credentials.username
 
-        this.accessToken = accessToken
-        this.refreshToken = refreshToken
-        this.username = credentials.username
-
-        sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
-        localCache.set(STORE_KEYS.REFRESH_TOKEN, refreshToken)
-        localCache.set(STORE_KEYS.USERNAME, credentials.username)
-
-        const userinfo = await this.getUserInfo()
-        if (!userinfo) {
-          ElMessage.error('get user info failed')
-          this.logout()
-          return
-        }
-        const router = UseRouter.getInstance().router
-        router.push(BasicRoutes.home)
-      } catch (error) {
-        ElMessage.error('login failed')
-        this.logout()
-      }
+      sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
+      localCache.set(STORE_KEYS.REFRESH_TOKEN, refreshToken)
+      localCache.set(STORE_KEYS.USERNAME, credentials.username)
     },
 
     async getUserInfo() {
@@ -61,22 +44,16 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     },
 
     async getAccessToken() {
-      try {
-        const { accessToken } = (await userApi.refreshToken(this.refreshToken)).data
-        this.accessToken = accessToken
-        sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
-        return { accessToken }
-      } catch (error) {
-        this.logout()
-        throw error
-      }
+      const { accessToken } = (await userApi.refreshToken(this.refreshToken)).data
+      this.accessToken = accessToken
+      sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
+      return accessToken
     },
 
     async logout() {
       try {
-        const username = this.username
-        if (username) {
-          await userApi.logout(username)
+        if (this.username) {
+          await userApi.logout(this.username)
         }
       } finally {
         this.clearAuth()
@@ -90,8 +67,6 @@ export default defineStore(STORE_KEYS.USER_STORE, {
 
       sessionCache.remove(STORE_KEYS.ACCESS_TOKEN)
       localCache.remove(STORE_KEYS.REFRESH_TOKEN)
-      const router = UseRouter.getInstance().router
-      router.push(BasicRoutes.login)
     },
   },
 })

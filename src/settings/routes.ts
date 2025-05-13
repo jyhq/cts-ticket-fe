@@ -64,7 +64,7 @@ class ProtectedRoutes extends RouteBase {
     name: 'userManagement',
     component: () => import('@/views/UserManagementView.vue'),
     meta: {
-      // requiresAuth: true,
+      requiresAuth: true,
     },
   }
 }

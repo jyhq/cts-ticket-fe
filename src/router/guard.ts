@@ -1,10 +1,10 @@
 import { BasicRoutes, ProtectedRoutes } from '@/settings/routes'
 import { useUserStore, useRoleStore } from '@/stores'
 import { type NavigationGuardNext, type RouteLocationNormalized, type Router } from 'vue-router'
-import { UseRouter } from '.'
+import { getRouter } from '.'
 
-function createGuard() {
-  const router = UseRouter.getInstance().router
+export default function () {
+  const router = getRouter()
   router.beforeEach(
     async (
       to: RouteLocationNormalized,
@@ -56,5 +56,3 @@ function createGuard() {
 
   router.afterEach((to: RouteLocationNormalized) => {})
 }
-
-export default createGuard

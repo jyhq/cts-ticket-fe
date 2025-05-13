@@ -9,16 +9,25 @@ interface ApiMeta<P = unknown, S = unknown> {
   name: string
   path: string
   method: 'get' | 'post' | 'put' | 'delete'
+  mockDelay?: number
   params: P
   successData: S
   errorData?: JsonResponse
 }
 
 class Apis {
-  static readonly login: ApiMeta<LoginParams, LoginResponse> = {
+  private static createApiMeta<P, S>(meta: ApiMeta<P, S>): ApiMeta<P, S> {
+    return {
+      mockDelay: 1,
+      ...meta,
+    }
+  }
+
+  static readonly login = Apis.createApiMeta<LoginParams, LoginResponse>({
     name: 'login',
     path: '/login',
     method: 'post',
+    mockDelay: 3,
     params: {
       username: 'admin',
       password: 'admin@123456',
@@ -31,9 +40,9 @@ class Apis {
         refreshToken: '123456',
       },
     },
-  }
+  })
 
-  static readonly register: ApiMeta<LoginParams, JsonResponse> = {
+  static readonly register = Apis.createApiMeta<LoginParams, JsonResponse>({
     name: 'register',
     path: '/register',
     method: 'post',
@@ -46,9 +55,9 @@ class Apis {
       message: 'success',
       data: {},
     },
-  }
+  })
 
-  static readonly logout: ApiMeta<LogoutParams, JsonResponse> = {
+  static readonly logout = Apis.createApiMeta<LogoutParams, JsonResponse>({
     name: 'logout',
     path: '/logout',
     method: 'post',
@@ -60,9 +69,9 @@ class Apis {
       message: 'success',
       data: null,
     },
-  }
+  })
 
-  static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
+  static readonly userinfo = Apis.createApiMeta<LogoutParams, UserInfoResponse>({
     name: 'userinfo',
     path: '/userinfo',
     method: 'post',
@@ -78,9 +87,9 @@ class Apis {
         roles: ['admin'],
       },
     },
-  }
+  })
 
-  static readonly roleInfo: ApiMeta<RoleInfoParams, RoleInfoResponse> = {
+  static readonly roleInfo = Apis.createApiMeta<RoleInfoParams, RoleInfoResponse>({
     name: 'roleInfo',
     path: '/roleInfo',
     method: 'post',
@@ -96,7 +105,7 @@ class Apis {
         outsidePermissions: [],
       },
     },
-  }
+  })
 
   static readonly error: JsonResponse = {
     code: 500,
@@ -105,11 +114,4 @@ class Apis {
   }
 }
 
-export default {
-  LOGIN: Apis.login,
-  REGISTER: Apis.register,
-  LOGOUT: Apis.logout,
-  ERROR: Apis.error,
-  USERINFO: Apis.userinfo,
-  ROLE_INFO: Apis.roleInfo,
-}
+export { Apis }
