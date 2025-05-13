@@ -8,12 +8,11 @@ import { UseRouter } from './router'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import createGuard from './router/guard'
-import { setupStore, useStore } from './stores'
+import { setupStore } from './stores'
 
 const app = createApp(App)
 
 setupStore(app)
-useStore()
 
 UseRouter.setupRouter(app)
 createGuard()

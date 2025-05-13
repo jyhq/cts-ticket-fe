@@ -1,12 +1,10 @@
 import { BasicRoutes, ProtectedRoutes } from '@/settings/routes'
-import { useStore } from '@/stores'
+import { useUserStore, useRoleStore } from '@/stores'
 import { type NavigationGuardNext, type RouteLocationNormalized, type Router } from 'vue-router'
 import { UseRouter } from '.'
 
 function createGuard() {
   const router = UseRouter.getInstance().router
-  const authStore = useStore().authStore
-  const permissionStore = useStore().permissionStore
   router.beforeEach(
     async (
       to: RouteLocationNormalized,
@@ -16,7 +14,7 @@ function createGuard() {
       console.log('t3')
       if (to.meta.requiresAuth) {
         console.log('t2')
-        if (!authStore.isAuthenticated) {
+        if (!useUserStore().isAuthenticated) {
           return next({
             name: BasicRoutes.login.name,
             query: { redirect: to.fullPath },
@@ -34,13 +32,13 @@ function createGuard() {
       from: RouteLocationNormalized,
       next: NavigationGuardNext,
     ) => {
-      if (authStore.isExpired) await authStore.getUserInfo()
+      if (useUserStore().isExpired) await useUserStore().getUserInfo()
       let permissions: string[]
-      if (permissionStore.isExpired) {
+      if (useRoleStore().isExpired) {
         // if (true) {
-        permissions = await permissionStore.generateRoutes(authStore.roles)
+        permissions = await useRoleStore().generateRoutes(useUserStore().roles)
       } else {
-        permissions = permissionStore.permissions
+        permissions = useRoleStore().permissions
       }
       const addRoutes = BasicRoutes.getAll()
       permissions.forEach((permission) => {

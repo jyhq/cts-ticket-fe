@@ -7,7 +7,7 @@ import type { UserInfo } from '@/types/response'
 import { BasicRoutes } from '@/settings/routes'
 import { STORE_KEYS } from '@/const'
 
-export const useUserStore = defineStore(STORE_KEYS.USER_STORE, {
+export default defineStore(STORE_KEYS.USER_STORE, {
   state: () => ({
     accessToken: sessionCache.get(STORE_KEYS.ACCESS_TOKEN) || '',
     refreshToken: localCache.get(STORE_KEYS.REFRESH_TOKEN) || '',

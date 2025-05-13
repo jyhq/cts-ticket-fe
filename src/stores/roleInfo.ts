@@ -4,7 +4,7 @@ import { userApi } from '@/api/user'
 import { ProtectedRoutes } from '@/settings/routes'
 import { STORE_KEYS } from '@/const'
 
-export const useRoleStore = defineStore(STORE_KEYS.ROLE_STORE, {
+export default defineStore(STORE_KEYS.ROLE_STORE, {
   state: () => ({
     permissions: localCache.get(STORE_KEYS.ROLE_PERMISSION) || [],
     lastUpdateTime: localCache.get(STORE_KEYS.ROLE_LAST_UPDATE_TIME) || 0,
