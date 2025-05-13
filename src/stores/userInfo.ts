@@ -5,14 +5,15 @@ import { userApi } from '@/api/user'
 import { ElMessage } from 'element-plus'
 import type { UserInfo } from '@/types/response'
 import { BasicRoutes } from '@/settings/routes'
+import { STORE_KEYS } from '@/const'
 
-export const useAuthStore = defineStore('auth', {
+export const useUserStore = defineStore(STORE_KEYS.USER_STORE, {
   state: () => ({
-    accessToken: sessionCache.get('accessToken') || '',
-    refreshToken: localCache.get('refreshToken') || '',
-    username: localCache.get('username') || '',
-    userInfo: (localCache.get('userInfo') || null) as UserInfo | null,
-    lastUpdateTime: localCache.get('userLastUpdateTime') || 0,
+    accessToken: sessionCache.get(STORE_KEYS.ACCESS_TOKEN) || '',
+    refreshToken: localCache.get(STORE_KEYS.REFRESH_TOKEN) || '',
+    username: localCache.get(STORE_KEYS.USERNAME) || '',
+    userInfo: (localCache.get(STORE_KEYS.USERINFO) || null) as UserInfo | null,
+    lastUpdateTime: localCache.get(STORE_KEYS.USER_LAST_UPDATE_TIME) || 0,
   }),
 
   getters: {
@@ -31,9 +32,9 @@ export const useAuthStore = defineStore('auth', {
         this.refreshToken = refreshToken
         this.username = credentials.username
 
-        sessionCache.set('accessToken', accessToken)
-        localCache.set('refreshToken', refreshToken)
-        localCache.set('username', credentials.username)
+        sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
+        localCache.set(STORE_KEYS.REFRESH_TOKEN, refreshToken)
+        localCache.set(STORE_KEYS.USERNAME, credentials.username)
 
         const userinfo = await this.getUserInfo()
         if (!userinfo) {
@@ -54,8 +55,8 @@ export const useAuthStore = defineStore('auth', {
 
       const userinfo = (await userApi.getUserInfo(this.username)).data
       this.userInfo = userinfo
-      localCache.set('userInfo', userinfo)
-      localCache.set('userLastUpdateTime', Date.now())
+      localCache.set(STORE_KEYS.USERINFO, userinfo)
+      localCache.set(STORE_KEYS.USER_LAST_UPDATE_TIME, Date.now())
       return userinfo
     },
 
@@ -63,7 +64,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         const { accessToken } = (await userApi.refreshToken(this.refreshToken)).data
         this.accessToken = accessToken
-        sessionCache.set('accessToken', accessToken)
+        sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
         return { accessToken }
       } catch (error) {
         this.logout()
@@ -87,8 +88,8 @@ export const useAuthStore = defineStore('auth', {
       this.accessToken = ''
       this.refreshToken = ''
 
-      sessionCache.remove('accessToken')
-      localCache.remove('refreshToken')
+      sessionCache.remove(STORE_KEYS.ACCESS_TOKEN)
+      localCache.remove(STORE_KEYS.REFRESH_TOKEN)
       const router = UseRouter.getInstance().router
       router.push(BasicRoutes.login)
     },

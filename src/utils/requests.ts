@@ -6,7 +6,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 import router from '@/router'
-import { useAuthStore } from '@/stores/userInfo'
+import { useUserStore } from '@/stores/userInfo'
 import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
@@ -82,7 +82,7 @@ service.interceptors.response.use(
     return response
   },
   async (error: AxiosError) => {
-    const authStore = useAuthStore()
+    const authStore = useUserStore()
     const originalRequest = error.config as MyInternalAxiosRequestConfig
 
     switch (error.response?.status) {

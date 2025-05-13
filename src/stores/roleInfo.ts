@@ -1,13 +1,13 @@
-// stores/permission.ts
 import { defineStore } from 'pinia'
 import { localCache } from './cache'
 import { userApi } from '@/api/user'
 import { ProtectedRoutes } from '@/settings/routes'
+import { STORE_KEYS } from '@/const'
 
-export const usePermissionStore = defineStore('permission', {
+export const useRoleStore = defineStore(STORE_KEYS.ROLE_STORE, {
   state: () => ({
-    permissions: localCache.get('permissions') || [],
-    lastUpdateTime: localCache.get('lastUpdateTime') || 0,
+    permissions: localCache.get(STORE_KEYS.ROLE_PERMISSION) || [],
+    lastUpdateTime: localCache.get(STORE_KEYS.ROLE_LAST_UPDATE_TIME) || 0,
   }),
 
   getters: {
@@ -26,9 +26,9 @@ export const usePermissionStore = defineStore('permission', {
       }
       this.permissions = permissions
       this.lastUpdateTime = Date.now()
-      localCache.set('permissions', permissions)
-      localCache.set('lastUpdateTime', this.lastUpdateTime)
-      console.debug('permissions', permissions)
+      localCache.set(STORE_KEYS.ROLE_PERMISSION, permissions)
+      localCache.set(STORE_KEYS.ROLE_LAST_UPDATE_TIME, this.lastUpdateTime)
+      console.debug(STORE_KEYS.ROLE_PERMISSION, permissions)
       return permissions
     },
 

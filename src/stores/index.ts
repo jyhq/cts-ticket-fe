@@ -1,16 +1,16 @@
 import type { App } from 'vue'
-import { usePermissionStore } from './permission'
-import { useAuthStore } from './userInfo'
+import { useRoleStore } from './roleInfo'
+import { useUserStore } from './userInfo'
 import { createPinia } from 'pinia'
 
 class UseStore {
   static instance: UseStore
-  authStore: ReturnType<typeof useAuthStore>
-  permissionStore: ReturnType<typeof usePermissionStore>
+  authStore: ReturnType<typeof useUserStore>
+  permissionStore: ReturnType<typeof useRoleStore>
 
   constructor() {
-    this.authStore = useAuthStore()
-    this.permissionStore = usePermissionStore()
+    this.authStore = useUserStore()
+    this.permissionStore = useRoleStore()
   }
 
   static getInstance(): UseStore {
