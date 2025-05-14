@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import Home from '@/views/HomeView.vue'
+import Home from '@/pages/HomeView.vue'
 
 class RouteBase {
   static getRouteByName(name: string): RouteRecordRaw {
@@ -30,31 +30,31 @@ class BasicRoutes extends RouteBase {
   static readonly about: RouteRecordRaw = {
     path: '/about',
     name: 'About',
-    component: () => import('@/views/AboutView.vue'),
+    component: () => import('@/pages/AboutView.vue'),
   }
 
   static readonly login: RouteRecordRaw = {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/LoginView.vue'),
+    component: () => import('@/pages/LoginView.vue'),
   }
 
   static readonly forbidden: RouteRecordRaw = {
     path: '/forbidden',
     name: 'Forbidden',
-    component: () => import('@/views/ForbiddenView.vue'),
+    component: () => import('@/pages/ForbiddenView.vue'),
   }
 
   static readonly error: RouteRecordRaw = {
     path: '/error',
     name: 'Error',
-    component: () => import('@/views/ErrorView.vue'),
+    component: () => import('@/pages/ErrorView.vue'),
   }
 
   static readonly notFound: RouteRecordRaw = {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    component: () => import('@/views/NotFoundView.vue'),
+    component: () => import('@/pages/NotFoundView.vue'),
   }
 }
 
@@ -62,7 +62,7 @@ class ProtectedRoutes extends RouteBase {
   static readonly userManagement: RouteRecordRaw = {
     path: '/userManagement',
     name: 'userManagement',
-    component: () => import('@/views/UserManagementView.vue'),
+    component: () => import('@/pages/UserManagementView.vue'),
     meta: {
       requiresAuth: true,
     },
