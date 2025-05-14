@@ -4,6 +4,8 @@ import type {
   RoleInfoResponse,
   UserInfoResponse,
 } from '@/types/response'
+import { rawService, generalService } from '@/utils/requests'
+import { sleep } from '@/utils/time'
 
 interface ApiMeta<P = unknown, S = unknown> {
   name: string
@@ -16,14 +18,7 @@ interface ApiMeta<P = unknown, S = unknown> {
 }
 
 class Apis {
-  private static createApiMeta<P, S>(meta: ApiMeta<P, S>): ApiMeta<P, S> {
-    return {
-      mockDelay: 1,
-      ...meta,
-    }
-  }
-
-  static readonly login = Apis.createApiMeta<LoginParams, LoginResponse>({
+  static readonly login: ApiMeta<LoginParams, LoginResponse> = {
     name: 'login',
     path: '/login',
     method: 'post',
@@ -40,9 +35,9 @@ class Apis {
         refreshToken: '123456',
       },
     },
-  })
+  }
 
-  static readonly register = Apis.createApiMeta<LoginParams, JsonResponse>({
+  static readonly register: ApiMeta<LoginParams, JsonResponse> = {
     name: 'register',
     path: '/register',
     method: 'post',
@@ -55,9 +50,9 @@ class Apis {
       message: 'success',
       data: {},
     },
-  })
+  }
 
-  static readonly logout = Apis.createApiMeta<LogoutParams, JsonResponse>({
+  static readonly logout: ApiMeta<LogoutParams, JsonResponse> = {
     name: 'logout',
     path: '/logout',
     method: 'post',
@@ -69,9 +64,9 @@ class Apis {
       message: 'success',
       data: null,
     },
-  })
+  }
 
-  static readonly userinfo = Apis.createApiMeta<LogoutParams, UserInfoResponse>({
+  static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
     name: 'userinfo',
     path: '/userinfo',
     method: 'post',
@@ -87,9 +82,9 @@ class Apis {
         roles: ['admin'],
       },
     },
-  })
+  }
 
-  static readonly roleInfo = Apis.createApiMeta<RoleInfoParams, RoleInfoResponse>({
+  static readonly roleInfo: ApiMeta<RoleInfoParams, RoleInfoResponse> = {
     name: 'roleInfo',
     path: '/roleInfo',
     method: 'post',
@@ -105,12 +100,35 @@ class Apis {
         outsidePermissions: [],
       },
     },
-  })
+  }
 
   static readonly error: JsonResponse = {
     code: 500,
     message: 'error',
     data: {},
+  }
+
+  static async useMockApi<P, S>(
+    api: ApiMeta<P, S>,
+    params: P,
+    raw: boolean = false,
+  ): Promise<S | JsonResponse> {
+    let res: S | JsonResponse
+    if (import.meta.env.DEV) {
+      if (api.params === params) {
+        await sleep(api.mockDelay || 1)
+        res = api.successData
+      } else {
+        res = api.errorData || Apis.error
+      }
+    } else {
+      if (raw) {
+        res = (await rawService.post(api.path, params)).data
+      } else {
+        res = (await generalService.post(api.path, params)).data
+      }
+    }
+    return res
   }
 }
 

@@ -5,23 +5,41 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios'
-import router from '@/router'
-import { useUserStore } from '@/stores/userInfo'
+import { getRouter } from '@/router'
+
 import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
 import { BasicRoutes } from '@/settings/routes'
+import { useUserStore } from '@/stores'
 
-const service: AxiosInstance = axios.create({
+const rawService: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   timeout: HTTP_SETTING.TIMEOUT,
-  headers: HTTP_SETTING.DEFAULT_HEADERS,
 })
 
 interface MyInternalAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean
 }
+
+interface CustomAxiosInstance extends AxiosInstance {
+  upload: (url: string, file: File, config?: AxiosRequestConfig) => Promise<unknown>
+}
+
+const generalService: CustomAxiosInstance = Object.assign({
+  upload<T = unknown>(url: string, file: File, config?: AxiosRequestConfig): Promise<T> {
+    const formData = new FormData()
+    formData.append('file', file)
+    return rawService.post(url, formData, {
+      ...config,
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+  },
+  rawService,
+})
 
 function getDownFilename(response: AxiosResponse) {
   const value = response.headers['content-disposition']
@@ -50,7 +68,9 @@ function getDownFilename(response: AxiosResponse) {
   return filename.trim()
 }
 
-service.interceptors.request.use(
+generalService.defaults.headers.common = HTTP_SETTING.DEFAULT_HEADERS
+
+generalService.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = sessionStorage.getItem('token')
     if (token) {
@@ -63,7 +83,7 @@ service.interceptors.request.use(
   },
 )
 
-service.interceptors.response.use(
+generalService.interceptors.response.use(
   (response: AxiosResponse) => {
     if (response.config.responseType === 'blob') {
       const data = { file: response.data, filename: '' } as FileResponse
@@ -82,7 +102,8 @@ service.interceptors.response.use(
     return response
   },
   async (error: AxiosError) => {
-    const authStore = useUserStore()
+    const router = getRouter()
+    const userStore = useUserStore()
     const originalRequest = error.config as MyInternalAxiosRequestConfig
 
     switch (error.response?.status) {
@@ -100,16 +121,16 @@ service.interceptors.response.use(
           originalRequest._retry = true
 
           try {
-            const { accessToken } = await authStore.getAccessToken()
+            const accessToken = await userStore.getAccessToken()
             originalRequest.headers.Authorization = `Bearer ${accessToken}`
-            return service(originalRequest)
+            return rawService(originalRequest)
           } catch (refreshError) {
-            authStore.logout()
+            userStore.logout()
             router.push(BasicRoutes.login)
             return Promise.reject(refreshError)
           }
         } else {
-          authStore.logout()
+          userStore.logout()
           router.push(BasicRoutes.login)
           break
         }
@@ -119,17 +140,4 @@ service.interceptors.response.use(
   },
 )
 
-export const generalService = {
-  ...service,
-
-  upload<T = unknown>(url: string, file: File, config?: AxiosRequestConfig): Promise<T> {
-    const formData = new FormData()
-    formData.append('file', file)
-    return service.post(url, formData, {
-      ...config,
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    })
-  },
-}
+export { rawService, generalService }
