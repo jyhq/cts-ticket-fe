@@ -7,11 +7,11 @@ import { STORE_KEYS } from '@/const'
 
 export default defineStore(STORE_KEYS.USER_STORE, {
   state: () => ({
-    accessToken: sessionCache.get(STORE_KEYS.ACCESS_TOKEN) || '',
-    refreshToken: localCache.get(STORE_KEYS.REFRESH_TOKEN) || '',
-    username: localCache.get(STORE_KEYS.USERNAME) || '',
-    userInfo: (localCache.get(STORE_KEYS.USERINFO) || null) as UserInfo | null,
-    lastUpdateTime: localCache.get(STORE_KEYS.USER_LAST_UPDATE_TIME) || 0,
+    accessToken: sessionCache.get<string>(STORE_KEYS.ACCESS_TOKEN) || '',
+    refreshToken: localCache.get<string>(STORE_KEYS.REFRESH_TOKEN) || '',
+    username: localCache.get<string>(STORE_KEYS.USERNAME) || '',
+    userInfo: localCache.get<UserInfo>(STORE_KEYS.USERINFO) || null,
+    lastUpdateTime: localCache.get<number>(STORE_KEYS.USER_LAST_UPDATE_TIME) || 0,
   }),
 
   getters: {
@@ -36,7 +36,7 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     async getUserInfo() {
       if (!this.accessToken) return
 
-      const userinfo = (await userApi.getUserInfo(this.username)).data
+      const userinfo = (await userApi.getUserInfo({ username: this.username })).data
       this.userInfo = userinfo
       localCache.set(STORE_KEYS.USERINFO, userinfo)
       localCache.set(STORE_KEYS.USER_LAST_UPDATE_TIME, Date.now())

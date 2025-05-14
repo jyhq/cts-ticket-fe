@@ -114,8 +114,9 @@ class Apis {
     raw: boolean = false,
   ): Promise<S | JsonResponse> {
     let res: S | JsonResponse
+    console.debug('req: ', api.name, params)
     if (import.meta.env.DEV) {
-      if (api.params === params) {
+      if (JSON.stringify(api.params) === JSON.stringify(params)) {
         await sleep(api.mockDelay || 1)
         res = api.successData
       } else {
@@ -128,6 +129,7 @@ class Apis {
         res = (await generalService.post(api.path, params)).data
       }
     }
+    console.debug('res: ', res)
     return res
   }
 }

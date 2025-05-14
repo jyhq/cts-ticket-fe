@@ -14,33 +14,6 @@ import type { FileResponse, JsonResponse } from '@/types/response'
 import { BasicRoutes } from '@/settings/routes'
 import { useUserStore } from '@/stores'
 
-const rawService: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
-  timeout: HTTP_SETTING.TIMEOUT,
-})
-
-interface MyInternalAxiosRequestConfig extends InternalAxiosRequestConfig {
-  _retry?: boolean
-}
-
-interface CustomAxiosInstance extends AxiosInstance {
-  upload: (url: string, file: File, config?: AxiosRequestConfig) => Promise<unknown>
-}
-
-const generalService: CustomAxiosInstance = Object.assign({
-  upload<T = unknown>(url: string, file: File, config?: AxiosRequestConfig): Promise<T> {
-    const formData = new FormData()
-    formData.append('file', file)
-    return rawService.post(url, formData, {
-      ...config,
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    })
-  },
-  rawService,
-})
-
 function getDownFilename(response: AxiosResponse) {
   const value = response.headers['content-disposition']
   if (!value) return ''
@@ -68,7 +41,39 @@ function getDownFilename(response: AxiosResponse) {
   return filename.trim()
 }
 
-generalService.defaults.headers.common = HTTP_SETTING.DEFAULT_HEADERS
+interface MyInternalAxiosRequestConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean
+}
+
+interface CustomAxiosInstance extends AxiosInstance {
+  upload: (url: string, file: File, config?: AxiosRequestConfig) => Promise<unknown>
+}
+
+const rawService: AxiosInstance = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: HTTP_SETTING.TIMEOUT,
+})
+
+const generalService: CustomAxiosInstance = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: HTTP_SETTING.TIMEOUT,
+  headers: HTTP_SETTING.DEFAULT_HEADERS,
+}) as CustomAxiosInstance
+
+generalService.upload = function <T = unknown>(
+  url: string,
+  file: File,
+  config?: AxiosRequestConfig,
+): Promise<T> {
+  const formData = new FormData()
+  formData.append('file', file)
+  return rawService.post(url, formData, {
+    ...config,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  })
+}
 
 generalService.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
