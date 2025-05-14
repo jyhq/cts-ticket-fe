@@ -1,9 +1,11 @@
 import { useUserStore } from '@/stores'
 import { type NavigationGuardNext, type RouteLocationNormalized, type Router } from 'vue-router'
-import { BasicRoutes, getRouter } from '.'
+import routes from './routes'
+import routers from './router.core'
 
 export default function () {
-  const router = getRouter()
+  const BasicRoutes = routes.BasicRoutes
+  const router = routers.getRouter()
   const userStore = useUserStore()
 
   router.beforeEach(
