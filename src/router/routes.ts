@@ -69,4 +69,4 @@ class ProtectedRoutes extends RouteBase {
   }
 }
 
-export { BasicRoutes, ProtectedRoutes }
+export default { BasicRoutes, ProtectedRoutes }

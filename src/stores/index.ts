@@ -2,8 +2,7 @@ import type { App } from 'vue'
 import roleInfo from './roleInfo'
 import userInfo from './userInfo'
 import { createPinia } from 'pinia'
-import { getRouter } from '@/router'
-import { BasicRoutes } from '@/settings/routes'
+import { BasicRoutes, getRouter } from '@/router'
 
 const useUserStore = userInfo
 const useRoleStore = roleInfo

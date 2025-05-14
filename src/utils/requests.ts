@@ -5,13 +5,12 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios'
-import { getRouter } from '@/router'
+import { BasicRoutes, getRouter } from '@/router'
 
 import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
-import { BasicRoutes } from '@/settings/routes'
 import { useUserStore } from '@/stores'
 
 function getDownFilename(response: AxiosResponse) {

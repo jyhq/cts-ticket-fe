@@ -1,4 +1,4 @@
-import { ProtectedRoutes } from '@/settings/routes'
+import { ProtectedRoutes } from '@/router/routes'
 import { z } from 'zod'
 
 const FileResponseSchema = z.object({

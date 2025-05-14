@@ -1,7 +1,10 @@
-import { BasicRoutes } from '@/settings/routes'
+import routes from './routes'
 import { useRoleStore } from '@/stores'
 import type { App } from 'vue'
 import { createRouter, createWebHistory, type Router } from 'vue-router'
+
+const BasicRoutes = routes.BasicRoutes
+const ProtectedRoutes = routes.ProtectedRoutes
 
 class UseRouter {
   static instance: UseRouter
@@ -28,4 +31,4 @@ function setupRouter(app: App<Element>) {
 }
 
 const getRouter = UseRouter.getRouter
-export { setupRouter, getRouter }
+export { setupRouter, getRouter, BasicRoutes, ProtectedRoutes }

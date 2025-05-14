@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { localCache } from './cache'
 import { userApi } from '@/api/user'
-import { ProtectedRoutes } from '@/settings/routes'
 import { STORE_KEYS } from '@/const'
+import { ProtectedRoutes } from '@/router'
 
 export default defineStore(STORE_KEYS.ROLE_STORE, {
   state: () => ({
