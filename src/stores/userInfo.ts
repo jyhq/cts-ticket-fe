@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia'
 import { localCache, sessionCache } from './cache'
 import { userApi } from '@/api/user'
-import { ElMessage } from 'element-plus'
 import type { UserInfo } from '@/types/response'
 import { STORE_KEYS } from '@/const'
 
@@ -44,7 +43,7 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     },
 
     async getAccessToken() {
-      const { accessToken } = (await userApi.refreshToken(this.refreshToken)).data
+      const { accessToken } = (await userApi.refreshToken({ refreshToken: this.refreshToken })).data
       this.accessToken = accessToken
       sessionCache.set(STORE_KEYS.ACCESS_TOKEN, accessToken)
       return accessToken
@@ -53,7 +52,7 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     async logout() {
       try {
         if (this.username) {
-          await userApi.logout(this.username)
+          await userApi.logout({ username: this.username })
         }
       } finally {
         this.clearAuth()

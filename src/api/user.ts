@@ -15,8 +15,8 @@ async function login(params: LoginParams): Promise<LoginResponse> {
   return LoginResponseSchema.parse(res)
 }
 
-async function refreshToken(params: LoginParams): Promise<LoginResponse> {
-  const res = await Apis.useMockApi(Apis.login, params, true)
+async function refreshToken(params: RefreshTokenParams): Promise<LoginResponse> {
+  const res = await Apis.useMockApi(Apis.refreshToken, params, true)
   return LoginResponseSchema.parse(res)
 }
 

@@ -37,6 +37,24 @@ class Apis {
     },
   }
 
+  static readonly refreshToken: ApiMeta<RefreshTokenParams, LoginResponse> = {
+    name: 'login',
+    path: '/login',
+    method: 'post',
+    mockDelay: 3,
+    params: {
+      refreshToken: '123456',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: {
+        accessToken: '123456',
+        refreshToken: '123456',
+      },
+    },
+  }
+
   static readonly register: ApiMeta<LoginParams, JsonResponse> = {
     name: 'register',
     path: '/register',

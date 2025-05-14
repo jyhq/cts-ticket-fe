@@ -12,3 +12,7 @@ interface RoleInfoParams<T = unknown> {
 }
 
 type LogoutParams = UserInfoParams
+
+interface RefreshTokenParams<T = unknown> {
+  refreshToken: string
+}
