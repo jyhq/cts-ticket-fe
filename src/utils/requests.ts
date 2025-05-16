@@ -5,7 +5,7 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from 'axios'
-import { BasicRoutes, getRouter } from '@/router'
+import { AppRoutes, BasicRoutes, getRouter } from '@/router'
 
 import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
@@ -115,10 +115,10 @@ generalService.interceptors.response.use(
         router.push(BasicRoutes.forbidden)
         break
       case ERROR_CODES.NOT_FOUND:
-        router.push(BasicRoutes.notFound)
+        router.push(AppRoutes.notFound)
         break
       case ERROR_CODES.INTERNAL_SERVER_ERROR:
-        router.push(BasicRoutes.error)
+        router.push(AppRoutes.error)
         break
       case ERROR_CODES.UNAUTHORIZED:
         if (!originalRequest._retry) {
@@ -130,12 +130,12 @@ generalService.interceptors.response.use(
             return rawService(originalRequest)
           } catch (refreshError) {
             userStore.logout()
-            router.push(BasicRoutes.login)
+            router.push(AppRoutes.login)
             return Promise.reject(refreshError)
           }
         } else {
           userStore.logout()
-          router.push(BasicRoutes.login)
+          router.push(AppRoutes.login)
           break
         }
     }

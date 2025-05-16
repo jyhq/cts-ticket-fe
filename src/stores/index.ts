@@ -2,7 +2,7 @@ import type { App } from 'vue'
 import roleInfo from './roleInfo'
 import userInfo from './userInfo'
 import { createPinia } from 'pinia'
-import { BasicRoutes, getRouter } from '@/router'
+import { getRouter, ProtectedRoutes } from '@/router'
 
 const useUserStore = userInfo
 const useRoleStore = roleInfo
@@ -14,7 +14,7 @@ class storeActions {
     await useRoleStore().generateRoutes(useUserStore().roles)
 
     const router = getRouter()
-    router.push(BasicRoutes.home)
+    router.push(ProtectedRoutes.user.home)
   }
 }
 

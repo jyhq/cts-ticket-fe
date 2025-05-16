@@ -4,7 +4,9 @@ import routes from './routes'
 import routers from './router.core'
 
 export default function () {
+  const AppRoutes = routes.AppRoutes
   const BasicRoutes = routes.BasicRoutes
+  const ProtectedRoutes = routes.ProtectedRoutes
   const router = routers.getRouter()
   const userStore = useUserStore()
 
@@ -16,11 +18,11 @@ export default function () {
     ) => {
       if (to.meta.requiresAuth && !userStore.isAuthenticated) {
         return next({
-          name: BasicRoutes.login.name,
+          name: AppRoutes.login.name,
           query: { redirect: to.fullPath },
         })
-      } else if (to.name === BasicRoutes.login.name && userStore.isAuthenticated) {
-        return next(BasicRoutes.home)
+      } else if (to.name === AppRoutes.login.name && userStore.isAuthenticated) {
+        return next(ProtectedRoutes.user.home)
       }
       next()
     },

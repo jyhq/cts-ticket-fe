@@ -8,12 +8,13 @@ class UseRouter {
   router: Router
 
   constructor() {
-    const BasicRoutes = routes.BasicRoutes
+    useRoleStore().refreshProtectedRoutes()
+    const allRoutes = [routes.ProtectedRoutes.SELF, routes.BasicRoutes.SELF, routes.AppRoutes.SELF]
+    console.debug('router init: ', allRoutes)
     this.router = createRouter({
       history: createWebHistory(import.meta.env.BASE_URL),
-      routes: [...useRoleStore().addRoutes, ...BasicRoutes.getAll()],
+      routes: allRoutes,
     })
-    console.debug('router init: ', this.router.getRoutes())
   }
 
   static getRouter(): Router {
