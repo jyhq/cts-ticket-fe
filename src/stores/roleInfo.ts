@@ -3,7 +3,6 @@ import { localCache } from './cache'
 import { userApi } from '@/api/user'
 import { STORE_KEYS } from '@/const'
 import { ProtectedRoutes } from '@/router'
-import type { RouteRecordRaw } from 'vue-router'
 
 export default defineStore(STORE_KEYS.ROLE_STORE, {
   state: () => ({
@@ -13,10 +12,6 @@ export default defineStore(STORE_KEYS.ROLE_STORE, {
 
   getters: {
     isExpired: (state) => Date.now() - state.lastUpdateTime > 1000 * 60 * 30,
-    // addRoutes: (state) =>
-    //   state.permissions
-    //     .map((permission: string) => ProtectedRoutes.getRouteByName(permission))
-    //     .filter(Boolean),
   },
 
   actions: {
