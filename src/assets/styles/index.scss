@@ -10,3 +10,9 @@
 // If you just import on demand, you can ignore the following content.
 // 如果你想导入所有样式:
 @use '/node_modules/element-plus/theme-chalk/src/index.scss' as *;
+
+// custom
+@use '/node_modules/element-plus/theme-chalk/src/common/var.scss' as *;
+@use 'sass:map';
+$color-primary: map.get($colors, 'primary', 'base');
+$color-primary-light-3: map.get($colors, primary, 'light-3');
