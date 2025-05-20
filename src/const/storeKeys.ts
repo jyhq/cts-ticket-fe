@@ -9,4 +9,8 @@ export default {
   ROLE_STORE: 'roleStore',
   ROLE_PERMISSION: 'rolePermission',
   ROLE_LAST_UPDATE_TIME: 'roleLastUpdateTime',
+
+  THEME_STORE: 'themeStore',
+  THEME_PRIMARY: 'themePrimary',
+  THEME_LIST: 'themeList',
 } as const

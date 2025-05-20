@@ -1,18 +1,18 @@
 /* just override what you need */
-@forward '/node_modules/element-plus/theme-chalk/src/common/var.scss' with (
-  $colors: (
-    'primary': (
-      'base': green,
-    ),
-  )
-);
+@forward '/node_modules/element-plus/theme-chalk/src/common/var.scss';
 
 // If you just import on demand, you can ignore the following content.
 // 如果你想导入所有样式:
 @use '/node_modules/element-plus/theme-chalk/src/index.scss' as *;
 
 // custom
-@use '/node_modules/element-plus/theme-chalk/src/common/var.scss' as *;
-@use 'sass:map';
-$color-primary: map.get($colors, 'primary', 'base');
-$color-primary-light-3: map.get($colors, primary, 'light-3');
+$color-primary: var(--el-color-primary);
+$color-primary-light-3: var(--el-color-primary-light-3);
+
+:root {
+  --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, black 20%);
+
+  @for $i from 1 through 9 {
+    --el-color-primary-light-#{$i}: color-mix(in srgb, var(--el-color-primary), white #{$i * 10%});
+  }
+}
