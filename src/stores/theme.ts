@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia'
 import { localCache } from './cache'
-import { STORE_KEYS } from '@/const'
+import { CSS_VARS, STORE_KEYS } from '@/const'
 import { THEME_SETTING } from '@/settings'
+import { setCssVar } from '@/utils/html'
 
 export default defineStore(STORE_KEYS.THEME_PRIMARY, {
   state: () => ({
@@ -20,8 +21,7 @@ export default defineStore(STORE_KEYS.THEME_PRIMARY, {
         this.primary = color
         localCache.set(STORE_KEYS.THEME_PRIMARY, color)
       }
-      const elStyle = document.documentElement.style
-      elStyle.setProperty('--el-color-primary', this.primary)
+      setCssVar(CSS_VARS.EL_COLOR_PRIMARY, this.primary)
     },
 
     reset() {
