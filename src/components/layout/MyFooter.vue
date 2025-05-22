@@ -3,13 +3,12 @@
 </template>
 
 <style scoped lang="scss">
-@use '/src/assets/styles/index.scss' as *;
+@use '/src/assets/styles/customVar.scss' as *;
 
 .footer {
-  background-color: $color-primary;
+  background-color: $color-main;
   display: flex;
   align-items: center;
-  color: $color-white;
   margin-top: auto; // 这将使 footer 保持在底部
 }
 </style>

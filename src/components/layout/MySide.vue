@@ -3,10 +3,9 @@
 </template>
 
 <style scoped lang="scss">
-@use '/src/assets/styles/index.scss' as *;
+@use '/src/assets/styles/customVar.scss' as *;
 
 .side {
-  background-color: $color-primary-light-3;
-  color: $color-white;
+  background-color: $color-side;
 }
 </style>
