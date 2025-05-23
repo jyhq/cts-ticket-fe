@@ -1,7 +1,11 @@
 <template>
   <el-header class="header">
-    <div>
-      <span>Header</span>
+    <div class="header-left">
+      <el-button @click="pageStore.exchangeSide" class="collapse-btn">
+        <el-icon :size="25">
+          <component :is="pageStore.sideOpen ? Expand : Fold" />
+        </el-icon>
+      </el-button>
     </div>
     <div>
       <el-space wrap
@@ -34,12 +38,14 @@
 
 <script setup lang="ts">
 import { CSS_VARS } from '@/const'
-import { useThemeStore } from '@/stores'
+import { usePageStore, useThemeStore } from '@/stores'
 import { setCssVar } from '@/utils/html'
-import { Brush, Share, Sunny, Moon } from '@element-plus/icons-vue'
+import { Brush, Share, Sunny, Moon, Expand, Fold } from '@element-plus/icons-vue'
 import type { ElColorPicker, ElButton } from 'element-plus'
 import { ref } from 'vue'
 import { useDark } from '@vueuse/core'
+
+const pageStore = usePageStore()
 
 // dark mode
 const isDark = useDark({
@@ -79,6 +85,17 @@ const showPopper = async () => {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid $color-main;
+  padding: 0 !important;
+
+  &-left {
+    height: 100%;
+
+    .collapse-btn {
+      height: 100%;
+      border: none;
+      border-radius: 0;
+    }
+  }
 }
 :global(.color-popper) {
   inset: var(--popper-bottom, 0px) var(--popper-right, 0px) auto auto !important;

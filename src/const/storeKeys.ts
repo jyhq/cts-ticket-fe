@@ -13,4 +13,7 @@ export default {
   THEME_STORE: 'themeStore',
   THEME_PRIMARY: 'themePrimary',
   THEME_LIST: 'themeList',
+
+  PAGE_STORE: 'pageStore',
+  PAGE_SIDE_OPEN: 'pageSideOpen',
 } as const

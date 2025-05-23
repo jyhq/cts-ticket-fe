@@ -2,12 +2,14 @@ import type { App } from 'vue'
 import roleInfo from './roleInfo'
 import userInfo from './userInfo'
 import theme from './theme'
+import pageState from './pageState'
 import { createPinia } from 'pinia'
 import { getRouter, ProtectedRoutes } from '@/router'
 
 const useUserStore = userInfo
 const useRoleStore = roleInfo
 const useThemeStore = theme
+const usePageStore = pageState
 
 class storeActions {
   static async login(credentials: { username: string; password: string }) {
@@ -25,4 +27,4 @@ const setupStore = (app: App<Element>) => {
   useThemeStore().changePrimary()
 }
 
-export { setupStore, useUserStore, useRoleStore, useThemeStore, storeActions }
+export { setupStore, useUserStore, useRoleStore, useThemeStore, usePageStore, storeActions }
