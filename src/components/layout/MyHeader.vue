@@ -9,19 +9,19 @@
     </div>
     <div>
       <el-space wrap
-        ><el-switch v-model="isDark">
+        ><el-switch v-model="isDark" size="large">
           <template #active-action>
-            <el-icon><Moon /></el-icon>
+            <el-icon :size="20"><Moon /></el-icon>
           </template>
           <template #inactive-action>
-            <el-icon><Sunny /></el-icon>
+            <el-icon :size="20"><Sunny /></el-icon>
           </template>
         </el-switch>
-        <el-button ref="customColorPickerRef" type="primary" @click="showPopper" plain circle>
-          <el-icon :size="20"><Brush /></el-icon>
+        <el-button ref="customColorPickerRef" type="primary" @click="showPopper" link>
+          <el-icon :size="25"><BrushFilled /></el-icon>
         </el-button>
-        <el-button type="primary" plain circle>
-          <el-icon :size="20"><Share /></el-icon>
+        <el-button type="primary" link>
+          <el-icon :size="25"><Share /></el-icon>
         </el-button>
         <el-color-picker
           ref="colorPickerRef"
@@ -40,7 +40,7 @@
 import { CSS_VARS } from '@/const'
 import { usePageStore, useThemeStore } from '@/stores'
 import { setCssVar } from '@/utils/html'
-import { Brush, Share, Sunny, Moon, Expand, Fold } from '@element-plus/icons-vue'
+import { BrushFilled, Share, Sunny, Moon, Expand, Fold } from '@element-plus/icons-vue'
 import type { ElColorPicker, ElButton } from 'element-plus'
 import { ref } from 'vue'
 import { useDark } from '@vueuse/core'
@@ -81,6 +81,7 @@ const showPopper = async () => {
 @use '/src/assets/styles/customVar.scss' as *;
 
 .header {
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,6 +106,7 @@ const showPopper = async () => {
   --el-switch-border-color: #{$color-main};
   --el-switch-off-color: #{$color-light};
   --el-switch-on-color: none;
+  padding: 0 6px;
 }
 
 .el-icon {
