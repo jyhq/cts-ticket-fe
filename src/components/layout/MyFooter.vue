@@ -6,9 +6,9 @@
 @use '/src/assets/styles/customVar.scss' as *;
 
 .footer {
-  background-color: $color-main;
   display: flex;
   align-items: center;
-  margin-top: auto; // 这将使 footer 保持在底部
+  margin-top: auto;
+  border-top: 1px solid $color-main;
 }
 </style>

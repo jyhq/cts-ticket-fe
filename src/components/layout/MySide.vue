@@ -6,6 +6,6 @@
 @use '/src/assets/styles/customVar.scss' as *;
 
 .side {
-  background-color: $color-side;
+  background-color: $color-main;
 }
 </style>

@@ -2,7 +2,11 @@
   <div class="common-layout">
     <el-container>
       <MySide />
-      <BasicLayout />
+      <BasicLayout>
+        <template #footer>
+          <span style="display: none"></span>
+        </template>
+      </BasicLayout>
     </el-container>
   </div>
 </template>

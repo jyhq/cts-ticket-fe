@@ -75,12 +75,22 @@ const showPopper = async () => {
 @use '/src/assets/styles/customVar.scss' as *;
 
 .header {
-  background-color: $color-main;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid $color-main;
 }
 :global(.color-popper) {
   inset: var(--popper-bottom, 0px) var(--popper-right, 0px) auto auto !important;
+}
+
+.el-switch {
+  --el-switch-border-color: #{$color-main};
+  --el-switch-off-color: #{$color-light};
+  --el-switch-on-color: none;
+}
+
+.el-icon {
+  color: #{$color-main};
 }
 </style>

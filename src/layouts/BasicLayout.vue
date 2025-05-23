@@ -2,7 +2,9 @@
   <el-container class="layout-container">
     <MyHeader />
     <MyMain />
-    <MyFooter />
+    <slot name="footer">
+      <MyFooter />
+    </slot>
   </el-container>
 </template>
 
