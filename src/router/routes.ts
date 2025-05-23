@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import UserHome from '@/pages/user/UserHome.vue'
+import UserHome from '@/pages/protected/UserHome.vue'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
 
@@ -41,20 +41,29 @@ class RouteBase {
   }
 }
 
-class UserRoutes extends RouteBase {
-  static readonly home: RouteRecordRaw = {
-    path: 'home',
-    name: 'userHome',
-    component: UserHome,
+class ManagementRoutes extends RouteBase {
+  static readonly user: RouteRecordRaw = {
+    path: 'user',
+    name: 'userManagement',
+    component: () => import('@/pages/protected/management/UserManagement.vue'),
     meta: {
       requiresAuth: true,
-      permissionControl: false,
+      permissionControl: true,
+    },
+  }
+  static readonly role: RouteRecordRaw = {
+    path: 'role',
+    name: 'roleManagement',
+    component: () => import('@/pages/protected/management/RoleManagement.vue'),
+    meta: {
+      requiresAuth: true,
+      permissionControl: true,
     },
   }
   static readonly management: RouteRecordRaw = {
-    path: 'management',
-    name: 'userManagement',
-    component: () => import('@/pages/user/UserManagement.vue'),
+    path: 'permission',
+    name: 'permissionManagement',
+    component: () => import('@/pages/protected/management/PermissionManagement.vue'),
     meta: {
       requiresAuth: true,
       permissionControl: true,
@@ -62,9 +71,9 @@ class UserRoutes extends RouteBase {
   }
 
   static readonly SELF: RouteRecordRaw = {
-    path: 'user',
-    name: 'user',
-    redirect: '/user/home',
+    path: 'management',
+    name: 'management',
+    redirect: '/management/user',
     children: [],
   }
 }
@@ -97,12 +106,12 @@ class BasicRoutes extends RouteBase {
   static readonly forbidden: RouteRecordRaw = {
     path: '/forbidden',
     name: 'forbidden',
-    component: () => import('@/pages/ForbiddenView.vue'),
+    component: () => import('@/pages/basic/ForbiddenView.vue'),
   }
   static readonly about: RouteRecordRaw = {
     path: '/about',
     name: 'about',
-    component: () => import('@/pages/AboutView.vue'),
+    component: () => import('@/pages/basic/AboutView.vue'),
   }
 
   static readonly SELF: RouteRecordRaw = {
@@ -114,12 +123,30 @@ class BasicRoutes extends RouteBase {
 }
 
 class ProtectedRoutes extends RouteBase {
-  static readonly user = UserRoutes
+  static readonly home: RouteRecordRaw = {
+    path: '/userHome',
+    name: 'userHome',
+    component: UserHome,
+    meta: {
+      requiresAuth: true,
+      permissionControl: false,
+    },
+  }
+  static readonly setting: RouteRecordRaw = {
+    path: '/userSetting',
+    name: 'userSetting',
+    component: () => import('@/pages/protected/UserSetting.vue'),
+    meta: {
+      requiresAuth: true,
+      permissionControl: false,
+    },
+  }
+  static readonly management = ManagementRoutes
 
   static readonly SELF: RouteRecordRaw = {
     path: '/',
     name: 'protected',
-    redirect: '/user/home',
+    redirect: '/userHome',
     component: Protected,
     children: [],
   }

@@ -114,7 +114,7 @@ class Apis {
       message: 'success',
       data: {
         name: 'admin',
-        insidePermissions: ['userManagement'],
+        insidePermissions: ['userManagement', 'roleManagement', 'permissionManagement'],
         outsidePermissions: [],
       },
     },
