@@ -6,7 +6,8 @@
         class="el-menu-vertical-demo"
         :collapse="pageStore.sideOpen"
         :router="true"
-        :default-active="ProtectedRoutes.home.path"
+        :default-active="pageStore.sideActive"
+        @select="pageStore.setSideActive"
       >
         <MyTree :data="ProtectedRoutes.SELF.children"></MyTree>
       </el-menu>

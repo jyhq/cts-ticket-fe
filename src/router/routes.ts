@@ -2,6 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 import UserHome from '@/pages/protected/UserHome.vue'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
+import { HomeFilled, Tools, Management } from '@element-plus/icons-vue'
 
 class RouteBase {
   static readonly isRouteBase = true
@@ -75,6 +76,9 @@ class ManagementRoutes extends RouteBase {
     name: 'management',
     redirect: '/management/user',
     children: [],
+    meta: {
+      icon: Management,
+    },
   }
 }
 
@@ -130,6 +134,7 @@ class ProtectedRoutes extends RouteBase {
     meta: {
       requiresAuth: true,
       permissionControl: false,
+      icon: HomeFilled,
     },
   }
   static readonly setting: RouteRecordRaw = {
@@ -139,6 +144,7 @@ class ProtectedRoutes extends RouteBase {
     meta: {
       requiresAuth: true,
       permissionControl: false,
+      icon: Tools,
     },
   }
   static readonly management = ManagementRoutes
