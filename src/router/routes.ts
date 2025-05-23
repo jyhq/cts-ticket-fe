@@ -71,7 +71,7 @@ class ManagementRoutes extends RouteBase {
   }
 
   static readonly SELF: RouteRecordRaw = {
-    path: 'management',
+    path: '/management',
     name: 'management',
     redirect: '/management/user',
     children: [],

@@ -22,7 +22,7 @@ export default function () {
           query: { redirect: to.fullPath },
         })
       } else if (to.name === AppRoutes.login.name && userStore.isAuthenticated) {
-        return next(ProtectedRoutes.user.home)
+        return next(ProtectedRoutes.home)
       }
       next()
     },
