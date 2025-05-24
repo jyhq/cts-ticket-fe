@@ -4,13 +4,25 @@ import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { createHtmlPlugin } from 'vite-plugin-html'
 import type { MyENV } from './src/types/env.d.ts'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '') as unknown as MyENV
   return {
-    plugins: [vue(), vueJsx(), vueDevTools()],
+    plugins: [
+      vue(),
+      vueJsx(),
+      vueDevTools(),
+      createHtmlPlugin({
+        inject: {
+          data: {
+            title: env.VITE_APP_NAME || 'My App',
+          },
+        },
+      }),
+    ],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -29,6 +41,9 @@ export default defineConfig(({ mode }) => {
     },
     esbuild: {
       drop: mode === 'production' ? ['console', 'debugger'] : [],
+    },
+    define: {
+      __APP_TITLE__: JSON.stringify(env.VITE_APP_NAME || 'My App'),
     },
   }
 })

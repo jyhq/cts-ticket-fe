@@ -16,5 +16,6 @@ export default {
 
   PAGE_STORE: 'pageStore',
   PAGE_SIDE_OPEN: 'pageSideOpen',
+  PAGE_SIDE_TEXT_SHOW: 'pageSideTextShow',
   PAGE_SIDE_ACTIVE: 'pageSideActive',
 } as const

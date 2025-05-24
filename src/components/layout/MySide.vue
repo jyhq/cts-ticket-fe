@@ -1,6 +1,9 @@
 <template>
   <el-aside class="side" width="auto">
-    <div class="side-top"></div>
+    <div class="side-top el-menu-item" @click="router.push(BasicRoutes.about)">
+      <img src="@/assets/svg/jz.svg" alt="Home" width="40" height="40" />
+      <span v-show="pageStore.sideTextShow">{{ appName }}</span>
+    </div>
     <el-scrollbar class="side-middle">
       <el-menu
         class="el-menu-vertical-demo"
@@ -14,7 +17,7 @@
     </el-scrollbar>
     <div class="side-bottom el-menu-item" @click="logout">
       <el-icon><SwitchButton /></el-icon>
-      <span v-show="!pageStore.sideOpen">logout</span>
+      <span v-show="pageStore.sideTextShow">logout</span>
     </div>
   </el-aside>
 </template>
@@ -22,11 +25,14 @@
 <script lang="ts" setup>
 import { usePageStore, storeActions } from '@/stores'
 import MyTree from '../MyTree.vue'
-import { ProtectedRoutes } from '@/router'
+import { BasicRoutes, getRouter, ProtectedRoutes } from '@/router'
 import { SwitchButton } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { ref } from 'vue'
 
+const router = getRouter()
 const pageStore = usePageStore()
+const appName = ref(import.meta.env.VITE_APP_NAME)
 const logout = () => {
   ElMessageBox.confirm('logout. Continue?', 'Warning', {
     confirmButtonText: 'OK',
@@ -54,6 +60,14 @@ const logout = () => {
 
   &-top {
     height: 60px;
+    border-bottom: 1px solid $color-dark;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 20px;
+    padding: 0 0 0 10px;
   }
   &-middle {
     height: calc(100% - 120px);
@@ -62,7 +76,7 @@ const logout = () => {
   &-bottom {
     height: 60px;
     width: auto;
-    border-top: 1px solid $color-light;
+    border-top: 1px solid $color-dark;
     padding: 0 0 0 20px;
   }
 }
@@ -71,7 +85,7 @@ const logout = () => {
   --el-menu-bg-color: transparent;
 
   &:not(.el-menu--collapse) {
-    width: 100%;
+    width: 200px;
     min-height: 400px;
   }
 }
