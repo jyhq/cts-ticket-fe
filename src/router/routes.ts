@@ -35,6 +35,31 @@ class RouteBase {
       }
     }
   }
+
+  static getRouteNameMap(metaKey?: string): Record<string, string> {
+    const result: Record<string, string> = {}
+    const routeClass = this
+    function traverse(routeClass: typeof RouteBase) {
+      for (const [key, value] of Object.entries(routeClass)) {
+        if (value instanceof Object) {
+          if (value.isRouteBase) {
+            traverse(value)
+          } else {
+            const routeRecord = value as RouteRecordRaw
+            if (metaKey && routeRecord.meta && routeRecord.meta[metaKey]) {
+              result[routeRecord.name as string] = routeRecord.meta[metaKey] as string
+            } else {
+              result[routeRecord.name as string] = routeRecord.name as string
+            }
+          }
+        }
+      }
+    }
+    traverse(routeClass)
+    console.debug('route name map: ', result)
+    return result
+  }
+
   static getNames(): [string, ...string[]] {
     return Object.values(this)
       .filter((route) => route instanceof Object && 'name' in route)
@@ -50,6 +75,7 @@ class ManagementRoutes extends RouteBase {
     meta: {
       requiresAuth: true,
       permissionControl: true,
+      cnName: '用户管理',
     },
   }
   static readonly role: RouteRecordRaw = {
@@ -59,6 +85,7 @@ class ManagementRoutes extends RouteBase {
     meta: {
       requiresAuth: true,
       permissionControl: true,
+      cnName: '角色管理',
     },
   }
   static readonly management: RouteRecordRaw = {
@@ -68,6 +95,7 @@ class ManagementRoutes extends RouteBase {
     meta: {
       requiresAuth: true,
       permissionControl: true,
+      cnName: '权限管理',
     },
   }
 
@@ -78,6 +106,7 @@ class ManagementRoutes extends RouteBase {
     children: [],
     meta: {
       icon: Management,
+      cnName: '管理中心',
     },
   }
 }
@@ -135,6 +164,7 @@ class ProtectedRoutes extends RouteBase {
       requiresAuth: true,
       permissionControl: false,
       icon: HomeFilled,
+      cnName: '用户主页',
     },
   }
   static readonly setting: RouteRecordRaw = {
@@ -145,6 +175,7 @@ class ProtectedRoutes extends RouteBase {
       requiresAuth: true,
       permissionControl: false,
       icon: Tools,
+      cnName: '用户设置',
     },
   }
   static readonly management = ManagementRoutes

@@ -1,7 +1,7 @@
 <template>
   <el-aside class="side" width="auto">
     <div class="side-top el-menu-item" @click="router.push(BasicRoutes.about)">
-      <img src="@/assets/svg/jz.svg" alt="Home" width="40" height="40" />
+      <img src="@/assets/svg/jz.svg" alt="Home" width="44" height="44" />
       <span v-show="pageStore.sideTextShow">{{ appName }}</span>
     </div>
     <el-scrollbar class="side-middle">

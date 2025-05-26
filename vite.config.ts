@@ -5,7 +5,9 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { createHtmlPlugin } from 'vite-plugin-html'
+import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import type { MyENV } from './src/types/env.d.ts'
+import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -21,6 +23,10 @@ export default defineConfig(({ mode }) => {
             title: env.VITE_APP_NAME || 'My App',
           },
         },
+      }),
+      createSvgIconsPlugin({
+        iconDirs: [path.resolve(process.cwd(), 'src/assets/svg')],
+        symbolId: 'myIcon-[name]',
       }),
     ],
     resolve: {

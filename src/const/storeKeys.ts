@@ -18,4 +18,5 @@ export default {
   PAGE_SIDE_OPEN: 'pageSideOpen',
   PAGE_SIDE_TEXT_SHOW: 'pageSideTextShow',
   PAGE_SIDE_ACTIVE: 'pageSideActive',
+  PAGE_LANG_ACTIVE: 'pageLangActive',
 } as const
