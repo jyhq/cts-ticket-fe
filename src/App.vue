@@ -1,9 +1,15 @@
 <template>
-  <RouterView />
+  <el-config-provider :locale="elementPlusLocales[pageStore.langActive]">
+    <RouterView />
+  </el-config-provider>
 </template>
 
 <script setup lang="ts">
-console.log('hello')
+import { ElConfigProvider } from 'element-plus'
+import { usePageStore } from './stores'
+import { elementPlusLocales } from './lang'
+
+const pageStore = usePageStore()
 </script>
 
 <style scoped></style>

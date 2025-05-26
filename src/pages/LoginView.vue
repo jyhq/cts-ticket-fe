@@ -1,6 +1,7 @@
 <template>
   <el-container>
     <el-main style="padding-top: 30vh">
+      <MyLang />
       <el-form
         ref="ruleFormRef"
         style="width: 100%"
@@ -16,7 +17,7 @@
                 v-model="ruleForm.user"
                 type="text"
                 autocomplete="on"
-                placeholder="username"
+                :placeholder="$t('message.login.username')"
               /> </el-form-item
           ></el-col>
         </el-row>
@@ -27,7 +28,7 @@
                 v-model="ruleForm.pass"
                 type="password"
                 autocomplete="off"
-                placeholder="password"
+                :placeholder="$t('message.login.password')"
               /> </el-form-item
           ></el-col>
         </el-row>
@@ -35,7 +36,7 @@
           <el-col :xs="20" :sm="8"
             ><el-form-item>
               <el-button :disabled="isLocked" type="primary" @click="login()" style="width: 100%">
-                Submit
+                {{ $t('message.login.submit') }}
               </el-button>
             </el-form-item>
           </el-col>
@@ -46,27 +47,30 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { RePattern } from '@/utils/str'
 import { useButtonLock } from '@/utils/lock'
 import { storeActions } from '@/stores'
+import MyLang from '@/components/MyLang.vue'
+import { useI18n } from 'vue-i18n'
 
+const { locale, t } = useI18n()
 const ruleFormRef = ref<FormInstance>()
 const ruleForm = reactive({
   user: '',
   pass: '',
 })
-const rules = reactive<FormRules<typeof ruleForm>>({
+const getRules = (): FormRules<typeof ruleForm> => ({
   user: [
     {
       required: true,
       trigger: 'blur',
-      message: 'username is required',
+      message: t('message.login.nameRequired'),
     },
     {
       pattern: RePattern.cnEnNum.p,
-      message: `username should comply with the rules: ${RePattern.cnEnNum.m}`,
+      message: `${t('message.login.nameRule')} ${RePattern.cnEnNum.m}`,
       trigger: 'blur',
     },
   ],
@@ -74,15 +78,17 @@ const rules = reactive<FormRules<typeof ruleForm>>({
     {
       required: true,
       trigger: 'blur',
-      message: 'password is required',
+      message: t('message.login.passwdRequired'),
     },
     {
       pattern: RePattern.password.p,
-      message: `password should comply with the rules: ${RePattern.password.m}`,
+      message: `${t('message.login.passwdRule')} ${RePattern.password.m}`,
       trigger: 'blur',
     },
   ],
 })
+
+const rules = reactive<FormRules<typeof ruleForm>>(getRules())
 const { isLocked, withButtonLock } = useButtonLock<[LoginParams], void>()
 const login = () => {
   if (!ruleFormRef.value) return
@@ -99,6 +105,10 @@ const login = () => {
     }
   })
 }
+
+watch(locale, () => {
+  Object.assign(rules, getRules())
+})
 </script>
 
 <style scoped>

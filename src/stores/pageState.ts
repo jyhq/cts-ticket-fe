@@ -3,7 +3,7 @@ import { localCache } from './cache'
 import { STORE_KEYS } from '@/const'
 import { ProtectedRoutes } from '@/router'
 import { sleep } from '@/utils/time'
-import { LANG } from '@/const/langConst'
+import { LANG, type LangType } from '@/const/langConst'
 
 export default defineStore(STORE_KEYS.PAGE_STORE, {
   state: () => ({
@@ -11,7 +11,7 @@ export default defineStore(STORE_KEYS.PAGE_STORE, {
     sideOpen: localCache.get<boolean>(STORE_KEYS.PAGE_SIDE_OPEN) || false,
     sideActive: localCache.get<string>(STORE_KEYS.PAGE_SIDE_ACTIVE) || ProtectedRoutes.home.path,
 
-    langActive: localCache.get<string>(STORE_KEYS.PAGE_LANG_ACTIVE) || LANG.zhCN,
+    langActive: localCache.get<LangType>(STORE_KEYS.PAGE_LANG_ACTIVE) || LANG.zhCN,
   }),
 
   actions: {

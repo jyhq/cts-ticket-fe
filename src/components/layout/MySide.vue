@@ -17,7 +17,7 @@
     </el-scrollbar>
     <div class="side-bottom el-menu-item" @click="logout">
       <el-icon><SwitchButton /></el-icon>
-      <span v-show="pageStore.sideTextShow">logout</span>
+      <span v-show="pageStore.sideTextShow">{{ $t('message.logout.title') }}</span>
     </div>
   </el-aside>
 </template>
@@ -29,14 +29,14 @@ import { BasicRoutes, getRouter, ProtectedRoutes } from '@/router'
 import { SwitchButton } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const router = getRouter()
 const pageStore = usePageStore()
 const appName = ref(import.meta.env.VITE_APP_NAME)
+const { t } = useI18n()
 const logout = () => {
-  ElMessageBox.confirm('logout. Continue?', 'Warning', {
-    confirmButtonText: 'OK',
-    cancelButtonText: 'Cancel',
+  ElMessageBox.confirm(t('message.logout.confirm'), {
     type: 'warning',
   })
     .then(() => {
@@ -45,7 +45,7 @@ const logout = () => {
     .catch(() => {
       ElMessage({
         type: 'info',
-        message: 'logout canceled',
+        message: t('message.logout.cancel'),
       })
     })
 }

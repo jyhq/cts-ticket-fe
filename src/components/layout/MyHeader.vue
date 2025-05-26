@@ -20,11 +20,7 @@
         <el-button ref="customColorPickerRef" type="primary" @click="showPopper" link>
           <el-icon :size="25"><BrushFilled /></el-icon>
         </el-button>
-        <el-button type="primary" link @click="changeLang">
-          <svg width="25" height="25">
-            <use href="#myIcon-lang" />
-          </svg>
-        </el-button>
+        <MyLang />
         <el-color-picker
           ref="colorPickerRef"
           v-model="color"
@@ -46,10 +42,9 @@ import { BrushFilled, Sunny, Moon, Expand, Fold } from '@element-plus/icons-vue'
 import type { ElColorPicker, ElButton } from 'element-plus'
 import { ref } from 'vue'
 import { useDark } from '@vueuse/core'
-import { useI18n } from 'vue-i18n'
+import MyLang from '@/components/MyLang.vue'
 
 const pageStore = usePageStore()
-const { locale } = useI18n()
 
 // dark mode
 const isDark = useDark({
@@ -78,11 +73,6 @@ const showPopper = async () => {
     setCssVar(CSS_VARS.POPPER_RIGHT, String(window.innerWidth - buttonRect.right) + 'px')
     colorPickerRef.value?.show()
   }
-}
-
-const changeLang = () => {
-  pageStore.changeLang()
-  locale.value = pageStore.langActive
 }
 </script>
 

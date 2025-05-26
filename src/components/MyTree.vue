@@ -29,5 +29,4 @@ defineProps({
     default: '',
   },
 })
-console.debug('t2')
 </script>
