@@ -2,13 +2,13 @@
   <el-header class="header">
     <div class="header-left">
       <el-button @click="pageStore.exchangeSide" class="collapse-btn">
-        <el-icon :size="25">
+        <el-icon :size="30">
           <component :is="pageStore.sideOpen ? Expand : Fold" />
         </el-icon>
       </el-button>
     </div>
     <div>
-      <el-space wrap
+      <el-space wrap :size="10"
         ><el-switch v-model="isDark" size="large">
           <template #active-action>
             <el-icon :size="20"><Moon /></el-icon>
@@ -18,9 +18,10 @@
           </template>
         </el-switch>
         <el-button ref="customColorPickerRef" type="primary" @click="showPopper" link>
-          <el-icon :size="25"><BrushFilled /></el-icon>
+          <el-icon :size="30"><BrushFilled /></el-icon>
         </el-button>
         <MyLang />
+        <MyAvatar />
         <el-color-picker
           ref="colorPickerRef"
           v-model="color"
@@ -43,6 +44,7 @@ import type { ElColorPicker, ElButton } from 'element-plus'
 import { ref } from 'vue'
 import { useDark } from '@vueuse/core'
 import MyLang from '@/components/MyLang.vue'
+import MyAvatar from '@/components/MyAvatar.vue'
 
 const pageStore = usePageStore()
 

@@ -1,6 +1,6 @@
 <template>
   <el-button type="primary" link @click="changeLang">
-    <svg width="25" height="25">
+    <svg width="30" height="30">
       <use href="#myIcon-lang" />
     </svg>
   </el-button>
