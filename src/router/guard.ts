@@ -18,10 +18,10 @@ export default function () {
     ) => {
       if (to.meta.requiresAuth && !userStore.isAuthenticated) {
         return next({
-          name: AppRoutes.login.name,
+          name: BasicRoutes.login.name,
           query: { redirect: to.fullPath },
         })
-      } else if (to.name === AppRoutes.login.name && userStore.isAuthenticated) {
+      } else if (to.name === BasicRoutes.login.name && userStore.isAuthenticated) {
         return next(ProtectedRoutes.home)
       }
       next()

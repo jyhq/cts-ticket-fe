@@ -112,11 +112,6 @@ class ManagementRoutes extends RouteBase {
 }
 
 class AppRoutes extends RouteBase {
-  static readonly login: RouteRecordRaw = {
-    path: '/login',
-    name: 'Login',
-    component: () => import('@/pages/LoginView.vue'),
-  }
   static readonly error: RouteRecordRaw = {
     path: '/error',
     name: 'Error',
@@ -145,6 +140,11 @@ class BasicRoutes extends RouteBase {
     path: '/about',
     name: 'about',
     component: () => import('@/pages/basic/AboutView.vue'),
+  }
+  static readonly login: RouteRecordRaw = {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/pages/LoginView.vue'),
   }
 
   static readonly SELF: RouteRecordRaw = {

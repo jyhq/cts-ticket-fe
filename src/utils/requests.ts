@@ -11,7 +11,7 @@ import { ERROR_CODES } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
-import { useUserStore } from '@/stores'
+import { storeActions, useUserStore } from '@/stores'
 
 function getDownFilename(response: AxiosResponse) {
   const value = response.headers['content-disposition']
@@ -129,13 +129,11 @@ generalService.interceptors.response.use(
             originalRequest.headers.Authorization = `Bearer ${accessToken}`
             return rawService(originalRequest)
           } catch (refreshError) {
-            userStore.logout()
-            router.push(AppRoutes.login)
+            storeActions.logout()
             return Promise.reject(refreshError)
           }
         } else {
-          userStore.logout()
-          router.push(AppRoutes.login)
+          storeActions.logout()
           break
         }
     }

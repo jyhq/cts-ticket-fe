@@ -1,49 +1,44 @@
 <template>
-  <el-container>
-    <el-main style="padding-top: 30vh">
-      <MyLang />
-      <el-form
-        ref="ruleFormRef"
-        style="width: 100%"
-        :model="ruleForm"
-        status-icon
-        :rules="rules"
-        size="large"
-      >
-        <el-row justify="center" class="my-form-item">
-          <el-col :xs="20" :sm="8"
-            ><el-form-item prop="user">
-              <el-input
-                v-model="ruleForm.user"
-                type="text"
-                autocomplete="on"
-                :placeholder="$t('message.login.username')"
-              /> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-row justify="center" class="my-form-item">
-          <el-col :xs="20" :sm="8"
-            ><el-form-item prop="pass">
-              <el-input
-                v-model="ruleForm.pass"
-                type="password"
-                autocomplete="off"
-                :placeholder="$t('message.login.password')"
-              /> </el-form-item
-          ></el-col>
-        </el-row>
-        <el-row justify="center" class="my-form-item">
-          <el-col :xs="20" :sm="8"
-            ><el-form-item>
-              <el-button :disabled="isLocked" type="primary" @click="login()" style="width: 100%">
-                {{ $t('message.login.submit') }}
-              </el-button>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form></el-main
-    >
-  </el-container>
+  <el-form
+    ref="ruleFormRef"
+    style="width: 100%"
+    :model="ruleForm"
+    status-icon
+    :rules="rules"
+    size="large"
+  >
+    <el-row justify="center" class="my-form-item">
+      <el-col :xs="20" :sm="8"
+        ><el-form-item prop="user">
+          <el-input
+            v-model="ruleForm.user"
+            type="text"
+            autocomplete="on"
+            :placeholder="$t('message.login.username')"
+          /> </el-form-item
+      ></el-col>
+    </el-row>
+    <el-row justify="center" class="my-form-item">
+      <el-col :xs="20" :sm="8"
+        ><el-form-item prop="pass">
+          <el-input
+            v-model="ruleForm.pass"
+            type="password"
+            autocomplete="off"
+            :placeholder="$t('message.login.password')"
+          /> </el-form-item
+      ></el-col>
+    </el-row>
+    <el-row justify="center" class="my-form-item">
+      <el-col :xs="20" :sm="8"
+        ><el-form-item>
+          <el-button :disabled="isLocked" type="primary" @click="login()" style="width: 100%">
+            {{ $t('message.login.submit') }}
+          </el-button>
+        </el-form-item>
+      </el-col>
+    </el-row>
+  </el-form>
 </template>
 
 <script lang="ts" setup>
@@ -52,7 +47,6 @@ import type { FormInstance, FormRules } from 'element-plus'
 import { RePattern } from '@/utils/str'
 import { useButtonLock } from '@/utils/lock'
 import { storeActions } from '@/stores'
-import MyLang from '@/components/MyLang.vue'
 import { useI18n } from 'vue-i18n'
 
 const { locale, t } = useI18n()

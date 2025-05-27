@@ -4,7 +4,7 @@ import userInfo from './userInfo'
 import theme from './theme'
 import pageState from './pageState'
 import { createPinia } from 'pinia'
-import { AppRoutes, getRouter, ProtectedRoutes } from '@/router'
+import { AppRoutes, BasicRoutes, getRouter, ProtectedRoutes } from '@/router'
 
 const useUserStore = userInfo
 const useRoleStore = roleInfo
@@ -25,7 +25,7 @@ class storeActions {
     await useUserStore().logout()
     await useRoleStore().reset()
     const router = getRouter()
-    router.push(AppRoutes.login)
+    router.push(BasicRoutes.login)
   }
 }
 

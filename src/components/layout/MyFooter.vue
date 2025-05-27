@@ -1,5 +1,5 @@
 <template>
-  <el-footer class="footer" height="120px">footer</el-footer>
+  <el-footer class="footer" height="100px">footer</el-footer>
 </template>
 
 <style scoped lang="scss">
@@ -8,7 +8,7 @@
 .footer {
   display: flex;
   align-items: center;
+  justify-content: center;
   margin-top: auto;
-  border-top: 1px solid $color-main;
 }
 </style>
