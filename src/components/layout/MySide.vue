@@ -17,7 +17,7 @@
     </el-scrollbar>
     <div class="side-bottom el-menu-item" @click="logout">
       <el-icon><SwitchButton /></el-icon>
-      <span v-show="pageStore.sideTextShow">{{ $t('message.logout.title') }}</span>
+      <span v-show="pageStore.sideTextShow">{{ $t('logout.title') }}</span>
     </div>
   </el-aside>
 </template>
@@ -36,7 +36,7 @@ const pageStore = usePageStore()
 const appName = ref(import.meta.env.VITE_APP_NAME)
 const { t } = useI18n()
 const logout = () => {
-  ElMessageBox.confirm(t('message.logout.confirm'), {
+  ElMessageBox.confirm(t('logout.confirm'), {
     type: 'warning',
   })
     .then(() => {
@@ -45,7 +45,7 @@ const logout = () => {
     .catch(() => {
       ElMessage({
         type: 'info',
-        message: t('message.logout.cancel'),
+        message: t('logout.cancel'),
       })
     })
 }

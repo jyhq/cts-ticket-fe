@@ -3,14 +3,14 @@
     <el-sub-menu v-if="item.children?.length" :index="parentPath + item.path">
       <template #title>
         <el-icon v-if="item.meta?.icon"><component :is="item.meta.icon" /></el-icon>
-        <span>{{ $t(`message.routes.${String(item.name)}`) }}</span>
+        <span>{{ $t(`routes.${String(item.name)}`) }}</span>
       </template>
       <MyTree :data="item.children" :parentPath="item.path + '/'" />
     </el-sub-menu>
 
     <el-menu-item v-else :index="parentPath + item.path">
       <el-icon v-if="item.meta?.icon"><component :is="item.meta.icon" /></el-icon>
-      <template #title>{{ $t(`message.routes.${String(item.name)}`) }}</template>
+      <template #title>{{ $t(`routes.${String(item.name)}`) }}</template>
     </el-menu-item>
   </template>
 </template>

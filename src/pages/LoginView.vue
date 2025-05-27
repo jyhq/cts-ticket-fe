@@ -14,7 +14,7 @@
             v-model="ruleForm.user"
             type="text"
             autocomplete="on"
-            :placeholder="$t('message.login.username')"
+            :placeholder="$t('login.username')"
           /> </el-form-item
       ></el-col>
     </el-row>
@@ -25,7 +25,7 @@
             v-model="ruleForm.pass"
             type="password"
             autocomplete="off"
-            :placeholder="$t('message.login.password')"
+            :placeholder="$t('login.password')"
           /> </el-form-item
       ></el-col>
     </el-row>
@@ -33,7 +33,7 @@
       <el-col :xs="20" :sm="8"
         ><el-form-item>
           <el-button :disabled="isLocked" type="primary" @click="login()" style="width: 100%">
-            {{ $t('message.login.submit') }}
+            {{ $t('login.submit') }}
           </el-button>
         </el-form-item>
       </el-col>
@@ -60,11 +60,11 @@ const getRules = (): FormRules<typeof ruleForm> => ({
     {
       required: true,
       trigger: 'blur',
-      message: t('message.login.nameRequired'),
+      message: t('login.nameRequired'),
     },
     {
       pattern: RePattern.cnEnNum.p,
-      message: `${t('message.login.nameRule')} ${RePattern.cnEnNum.m}`,
+      message: `${t('login.nameRule')} ${RePattern.cnEnNum.m}`,
       trigger: 'blur',
     },
   ],
@@ -72,11 +72,11 @@ const getRules = (): FormRules<typeof ruleForm> => ({
     {
       required: true,
       trigger: 'blur',
-      message: t('message.login.passwdRequired'),
+      message: t('login.passwdRequired'),
     },
     {
       pattern: RePattern.password.p,
-      message: `${t('message.login.passwdRule')} ${RePattern.password.m}`,
+      message: `${t('login.passwdRule')} ${RePattern.password.m}`,
       trigger: 'blur',
     },
   ],
