@@ -12,5 +12,11 @@
     "title": "logout",
     "confirm": "Are you sure you want to log out?",
     "cancel": "logout canceled"
+  },
+  "tour": {
+    "step1": "theme setting",
+    "step2": "role and permission management",
+    "step3": "logout",
+    "step4": "about us"
   }
 }

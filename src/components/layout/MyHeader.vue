@@ -8,8 +8,9 @@
       </el-button>
     </div>
     <div>
-      <el-space wrap :size="10"
-        ><el-switch v-model="isDark" size="large">
+      <el-space wrap :size="10">
+        <MyTour />
+        <el-switch v-model="isDark" size="large">
           <template #active-action>
             <el-icon :size="20"><Moon /></el-icon>
           </template>
@@ -41,10 +42,11 @@ import { usePageStore, useThemeStore } from '@/stores'
 import { setCssVar } from '@/utils/html'
 import { BrushFilled, Sunny, Moon, Expand, Fold } from '@element-plus/icons-vue'
 import type { ElColorPicker, ElButton } from 'element-plus'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useDark } from '@vueuse/core'
 import MyLang from '@/components/MyLang.vue'
 import MyAvatar from '@/components/MyAvatar.vue'
+import MyTour from '@/components/MyTour.vue'
 
 const pageStore = usePageStore()
 
@@ -76,6 +78,12 @@ const showPopper = async () => {
     colorPickerRef.value?.show()
   }
 }
+
+onMounted(() => {
+  if (customColorPickerRef.value) {
+    pageStore.registerButton(customColorPickerRef.value.$el, 0)
+  }
+})
 </script>
 
 <style scoped lang="scss">

@@ -19,4 +19,6 @@ export default {
   PAGE_SIDE_TEXT_SHOW: 'pageSideTextShow',
   PAGE_SIDE_ACTIVE: 'pageSideActive',
   PAGE_LANG_ACTIVE: 'pageLangActive',
+
+  PAGE_TOUR_LIST: 'pageTourList',
 } as const

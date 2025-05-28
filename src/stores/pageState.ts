@@ -4,6 +4,7 @@ import { STORE_KEYS } from '@/const'
 import { ProtectedRoutes } from '@/router'
 import { sleep } from '@/utils/time'
 import { LANG, type LangType } from '@/const/langConst'
+import { ref } from 'vue'
 
 export default defineStore(STORE_KEYS.PAGE_STORE, {
   state: () => ({
@@ -12,6 +13,7 @@ export default defineStore(STORE_KEYS.PAGE_STORE, {
     sideActive: localCache.get<string>(STORE_KEYS.PAGE_SIDE_ACTIVE) || ProtectedRoutes.home.path,
 
     langActive: localCache.get<LangType>(STORE_KEYS.PAGE_LANG_ACTIVE) || LANG.zhCN,
+    tourList: ref<unknown[]>([]),
   }),
 
   actions: {
@@ -35,6 +37,14 @@ export default defineStore(STORE_KEYS.PAGE_STORE, {
     changeLang() {
       this.langActive = this.langActive === LANG.zhCN ? LANG.enUS : LANG.zhCN
       localCache.set(STORE_KEYS.PAGE_LANG_ACTIVE, this.langActive)
+    },
+
+    registerButton(ref: unknown, index: number) {
+      if (this.tourList.length <= index) {
+        const fillCount = index - this.tourList.length + 1
+        this.tourList.push(...Array(fillCount).fill(null))
+      }
+      this.tourList[index] = ref
     },
 
     reset() {
