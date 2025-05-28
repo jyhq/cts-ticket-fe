@@ -3,7 +3,7 @@
     <el-icon :size="30"><Guide /></el-icon>
   </el-button>
 
-  <el-tour v-model="open">
+  <el-tour v-model="open" content-style="max-width: 300px">
     <template v-for="(ref, index) in pageStore.tourList" :key="index">
       <el-tour-step v-if="ref" :target="ref" :description="$t(`tour.step${index + 1}`)" />
     </template>

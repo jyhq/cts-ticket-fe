@@ -107,6 +107,7 @@ class ManagementRoutes extends RouteBase {
     meta: {
       icon: Management,
       cnName: '管理中心',
+      inTour: true,
     },
   }
 }
