@@ -132,8 +132,8 @@ class Apis {
     raw: boolean = false,
   ): Promise<S | JsonResponse> {
     let res: S | JsonResponse
-    console.debug('req: ', api.name, params)
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV && import.meta.env.VITE_APP_ENV === 'dev') {
+      console.debug('use mock api: ', api.name, params)
       if (JSON.stringify(api.params) === JSON.stringify(params)) {
         await sleep(api.mockDelay || 1)
         res = api.successData
