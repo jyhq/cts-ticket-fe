@@ -6,7 +6,9 @@
     "nameRequired": "请输入您的用户名",
     "passwdRequired": "请输入您的密码",
     "nameRule": "用户名应符合以下规则：",
-    "passwdRule": "密码应符合以下规则："
+    "passwdRule": "密码应符合以下规则：",
+    "fail": "登录失败",
+    "emailRule": "电子邮件应符合以下规则："
   },
   "logout": {
     "title": "退出登录",

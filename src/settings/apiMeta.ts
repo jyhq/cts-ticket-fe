@@ -20,19 +20,19 @@ interface ApiMeta<P = unknown, S = unknown> {
 class Apis {
   static readonly login: ApiMeta<LoginParams, LoginResponse> = {
     name: 'login',
-    path: '/login',
+    path: '/api/user/login',
     method: 'post',
     mockDelay: 3,
     params: {
-      username: 'admin',
+      email: 'admin',
       password: 'admin@123456',
     },
     successData: {
       code: 0,
       message: 'success',
       data: {
-        accessToken: '123456',
-        refreshToken: '123456',
+        token: '123456',
+        // refreshToken: '123456',
       },
     },
   }
@@ -49,8 +49,8 @@ class Apis {
       code: 0,
       message: 'success',
       data: {
-        accessToken: '123456',
-        refreshToken: '123456',
+        token: '123456',
+        // refreshToken: '123456',
       },
     },
   }
@@ -60,7 +60,7 @@ class Apis {
     path: '/register',
     method: 'post',
     params: {
-      username: 'admin',
+      email: 'admin',
       password: '123456',
     },
     successData: {
@@ -75,7 +75,7 @@ class Apis {
     path: '/logout',
     method: 'post',
     params: {
-      username: 'admin',
+      email: 'admin',
     },
     successData: {
       code: 0,
@@ -89,15 +89,15 @@ class Apis {
     path: '/userinfo',
     method: 'post',
     params: {
-      username: 'admin',
+      email: 'admin',
     },
     successData: {
       code: 0,
       message: 'success',
       data: {
-        username: 'admin',
-        avatar: 'https://avatars.githubusercontent.com/u/0',
-        roles: ['admin'],
+        email: 'admin',
+        // avatar: 'https://avatars.githubusercontent.com/u/0',
+        role: 'user',
       },
     },
   }
@@ -141,6 +141,7 @@ class Apis {
         res = api.errorData || Apis.error
       }
     } else {
+      console.debug('use real api: ', api.name, params)
       if (raw) {
         res = (await rawService.post(api.path, params)).data
       } else {
@@ -148,6 +149,9 @@ class Apis {
       }
     }
     console.debug('res: ', res)
+    if ((res as JsonResponse).code !== undefined && (res as JsonResponse).code !== 0) {
+      throw new Error((res as JsonResponse).message || 'unknown error')
+    }
     return res
   }
 }

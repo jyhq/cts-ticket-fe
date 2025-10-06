@@ -13,14 +13,13 @@ const JsonResponse = <T extends z.ZodTypeAny>(dataSchema: T = z.any() as unknown
   })
 
 const LoginDataSchema = z.object({
-  accessToken: z.string(),
-  refreshToken: z.string(),
+  token: z.string(),
+  // refreshToken: z.string(),
 })
 
 const UserInfoSchema = z.object({
-  username: z.string(),
-  avatar: z.string().optional(),
-  roles: z.array(z.string()),
+  email: z.string(),
+  role: z.string(),
 })
 
 const RoleInfoSchema = z.object({

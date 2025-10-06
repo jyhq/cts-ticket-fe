@@ -49,12 +49,12 @@ interface CustomAxiosInstance extends AxiosInstance {
 }
 
 const rawService: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // baseURL: import.meta.env.VITE_BACKEND_BASE_URL,
   timeout: HTTP_SETTING.TIMEOUT,
 })
 
 const generalService: CustomAxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // baseURL: import.meta.env.VITE_BACKEND_BASE_URL,
   timeout: HTTP_SETTING.TIMEOUT,
   headers: HTTP_SETTING.DEFAULT_HEADERS,
 }) as CustomAxiosInstance

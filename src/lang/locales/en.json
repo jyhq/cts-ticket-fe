@@ -6,7 +6,9 @@
     "nameRequired": "Please enter your username",
     "passwdRequired": "Please enter your password",
     "nameRule": "username should comply with the rules:",
-    "passwdRule": "password should comply with the rules:"
+    "passwdRule": "password should comply with the rules:",
+    "fail": "login failed",
+    "emailRule": "email should comply with the rules:"
   },
   "logout": {
     "title": "logout",

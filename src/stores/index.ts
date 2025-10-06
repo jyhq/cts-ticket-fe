@@ -12,10 +12,10 @@ const useThemeStore = theme
 const usePageStore = pageState
 
 class storeActions {
-  static async login(credentials: { username: string; password: string }) {
+  static async login(credentials: { email: string; password: string }) {
     await useUserStore().login(credentials)
     await useUserStore().getUserInfo()
-    await useRoleStore().generateRoutes(useUserStore().roles)
+    // await useRoleStore().generateRoutes(useUserStore().roles)
 
     const router = getRouter()
     router.push(usePageStore().sideActive)

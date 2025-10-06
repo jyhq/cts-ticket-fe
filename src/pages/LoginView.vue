@@ -43,7 +43,7 @@
 
 <script lang="ts" setup>
 import { reactive, ref, watch } from 'vue'
-import type { FormInstance, FormRules } from 'element-plus'
+import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { RePattern } from '@/utils/str'
 import { useButtonLock } from '@/utils/lock'
 import { storeActions } from '@/stores'
@@ -63,8 +63,8 @@ const getRules = (): FormRules<typeof ruleForm> => ({
       message: t('login.nameRequired'),
     },
     {
-      pattern: RePattern.cnEnNum.p,
-      message: `${t('login.nameRule')} ${RePattern.cnEnNum.m}`,
+      pattern: RePattern.email.p,
+      message: `${t('login.emailRule')} ${RePattern.email.m}`,
       trigger: 'blur',
     },
   ],
@@ -75,8 +75,8 @@ const getRules = (): FormRules<typeof ruleForm> => ({
       message: t('login.passwdRequired'),
     },
     {
-      pattern: RePattern.password.p,
-      message: `${t('login.passwdRule')} ${RePattern.password.m}`,
+      pattern: RePattern.simplePassword.p,
+      message: `${t('login.passwdRule')} ${RePattern.simplePassword.m}`,
       trigger: 'blur',
     },
   ],
@@ -84,16 +84,24 @@ const getRules = (): FormRules<typeof ruleForm> => ({
 
 const rules = reactive<FormRules<typeof ruleForm>>(getRules())
 const { isLocked, withButtonLock } = useButtonLock<[LoginParams], void>()
-const login = () => {
+const login = async () => {
   if (!ruleFormRef.value) return
-  ruleFormRef.value.validate((valid) => {
+  ruleFormRef.value.validate(async (valid) => {
     if (valid) {
       console.debug('submit!')
       const params: LoginParams = {
-        username: ruleForm.user,
+        email: ruleForm.user,
         password: ruleForm.pass,
       }
-      withButtonLock(storeActions.login, params)
+      try {
+        await withButtonLock(storeActions.login, params)
+      } catch (error) {
+        console.debug('Login error:', error)
+        ElMessage({
+          type: 'error',
+          message: (error as Error).message || t('login.fail'),
+        })
+      }
     } else {
       console.debug('error submit!')
     }

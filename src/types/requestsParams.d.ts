@@ -1,10 +1,10 @@
 interface LoginParams<T = unknown> {
-  username: string
+  email: string
   password: string
 }
 
 interface UserInfoParams<T = unknown> {
-  username: string
+  email: string
 }
 
 interface RoleInfoParams<T = unknown> {
