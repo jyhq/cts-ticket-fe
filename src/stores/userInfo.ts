@@ -52,7 +52,7 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     async logout() {
       try {
         if (this.email) {
-          await userApi.logout({ email: this.email })
+          // await userApi.logout({ email: this.email })
         }
       } finally {
         this.clearAuth()
