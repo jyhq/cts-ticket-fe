@@ -1,7 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
-import { HomeFilled, Tools, Management, UserFilled } from '@element-plus/icons-vue'
+import { HomeFilled, UserFilled } from '@element-plus/icons-vue'
 import UserManagement from '@/pages/protected/UserManagement.vue'
 
 class RouteBase {
@@ -38,9 +38,8 @@ class RouteBase {
 
   static getRouteNameMap(metaKey?: string): Record<string, string> {
     const result: Record<string, string> = {}
-    const routeClass = this
     function traverse(routeClass: typeof RouteBase) {
-      for (const [key, value] of Object.entries(routeClass)) {
+      for (const [, value] of Object.entries(routeClass)) {
         if (value instanceof Object) {
           if (value.isRouteBase) {
             traverse(value)
@@ -55,7 +54,7 @@ class RouteBase {
         }
       }
     }
-    traverse(routeClass)
+    traverse(this)
     console.debug('route name map: ', result)
     return result
   }

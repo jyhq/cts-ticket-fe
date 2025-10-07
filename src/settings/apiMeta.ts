@@ -3,7 +3,6 @@ import type {
   LoginResponse,
   RoleInfoResponse,
   TicketCreateResponse,
-  TicketInfoResponse,
   TicketListResponse,
   UserInfoResponse,
 } from '@/types/response'
