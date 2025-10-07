@@ -2,6 +2,9 @@ import type {
   JsonResponse,
   LoginResponse,
   RoleInfoResponse,
+  TicketCreateResponse,
+  TicketInfoResponse,
+  TicketListResponse,
   UserInfoResponse,
 } from '@/types/response'
 import { rawService, generalService } from '@/utils/requests'
@@ -117,6 +120,47 @@ class Apis {
         insidePermissions: ['userManagement', 'roleManagement', 'permissionManagement'],
         outsidePermissions: [],
       },
+    },
+  }
+
+  static readonly create: ApiMeta<CreateTicketParams, TicketCreateResponse> = {
+    name: 'create',
+    path: '/api/ticket/create',
+    method: 'post',
+    params: {
+      price: 100,
+      goods_link: 'https://www.baidu.com',
+      notes: 'notes',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: {
+        ticket_id: '123456',
+      },
+    },
+  }
+
+  static readonly ticketList: ApiMeta<null, TicketListResponse> = {
+    name: 'ticketList',
+    path: '/api/ticket/list',
+    method: 'get',
+    params: null,
+    successData: {
+      code: 0,
+      message: 'success',
+      data: [
+        {
+          ticket_id: '123456',
+          creator: 'admin',
+          price: 100,
+          goods_link: 'https://www.baidu.com',
+          notes: 'notes',
+          created_at: '2023-01-01',
+          updated_at: '2023-01-01',
+          status: 'pending',
+        },
+      ],
     },
   }
 

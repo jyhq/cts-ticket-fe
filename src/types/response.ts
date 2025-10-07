@@ -29,10 +29,28 @@ const RoleInfoSchema = z.object({
   outsidePermissions: z.array(z.string()),
 })
 
+const TciketCreateSchema = z.object({
+  ticket_id: z.string(),
+})
+
+const TicketInfoSchema = z.object({
+  ticket_id: z.string(),
+  creator: z.string(),
+  price: z.number(),
+  goods_link: z.string(),
+  notes: z.string().nullable(),
+  created_at: z.string(),
+  updated_at: z.string(),
+  status: z.enum(['pending', 'approved', 'rejected']),
+})
+
 const JsonResponseSchema = JsonResponse()
 const LoginResponseSchema = JsonResponse(LoginDataSchema)
 const UserInfoResponseSchema = JsonResponse(UserInfoSchema)
 const RoleInfoResponseSchema = JsonResponse(RoleInfoSchema)
+const TicketInfoResponseSchema = JsonResponse(TicketInfoSchema)
+const TicketListResponseSchema = JsonResponse(z.array(TicketInfoSchema))
+const TicketCreateResponseSchema = JsonResponse(TciketCreateSchema)
 
 type FileResponse = z.infer<typeof FileResponseSchema>
 type JsonResponse<T extends z.ZodTypeAny = z.ZodAny> = z.infer<ReturnType<typeof JsonResponse<T>>>
@@ -42,6 +60,10 @@ type UserInfoResponse = z.infer<typeof UserInfoResponseSchema>
 type UserInfo = z.infer<typeof UserInfoSchema>
 type RoleInfoResponse = z.infer<typeof RoleInfoResponseSchema>
 type RoleInfo = z.infer<typeof RoleInfoSchema>
+type TicketInfoResponse = z.infer<typeof TicketInfoResponseSchema>
+type TicketListResponse = z.infer<typeof TicketListResponseSchema>
+type TicketInfo = z.infer<typeof TicketInfoSchema>
+type TicketCreateResponse = z.infer<typeof TicketCreateResponseSchema>
 
 export {
   JsonResponseSchema,
@@ -49,6 +71,9 @@ export {
   FileResponseSchema,
   UserInfoResponseSchema,
   RoleInfoResponseSchema,
+  TicketInfoResponseSchema,
+  TicketListResponseSchema,
+  TicketCreateResponseSchema,
 }
 export type {
   FileResponse,
@@ -59,4 +84,8 @@ export type {
   UserInfo,
   RoleInfoResponse,
   RoleInfo,
+  TicketInfoResponse,
+  TicketListResponse,
+  TicketInfo,
+  TicketCreateResponse,
 }
