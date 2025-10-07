@@ -1,3 +1,4 @@
+import { storeActions } from '@/stores'
 import type {
   JsonResponse,
   LoginResponse,
@@ -206,8 +207,11 @@ class Apis {
       }
     }
     console.debug('res: ', res)
-    if ((res as JsonResponse).code !== undefined && (res as JsonResponse).code !== 0) {
-      throw new Error((res as JsonResponse).message || 'unknown error')
+    const jsonResponse = res as JsonResponse
+    if (jsonResponse.code > 401000 && jsonResponse.code < 401999) {
+      storeActions.logout()
+    } else if (jsonResponse.code !== 0) {
+      throw new Error(jsonResponse.message || 'unknown error')
     }
     return res
   }
