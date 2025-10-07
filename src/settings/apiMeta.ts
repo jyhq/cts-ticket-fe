@@ -96,7 +96,7 @@ class Apis {
       message: 'success',
       data: {
         email: 'admin',
-        // avatar: 'https://avatars.githubusercontent.com/u/0',
+        avatar: 'https://avatars.githubusercontent.com/u/0',
         role: 'user',
       },
     },
