@@ -4,7 +4,7 @@ import userInfo from './userInfo'
 import theme from './theme'
 import pageState from './pageState'
 import { createPinia } from 'pinia'
-import { AppRoutes, BasicRoutes, getRouter, ProtectedRoutes } from '@/router'
+import { BasicRoutes, getRouter } from '@/router'
 
 const useUserStore = userInfo
 const useRoleStore = roleInfo

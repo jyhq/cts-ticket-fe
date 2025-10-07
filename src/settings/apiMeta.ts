@@ -86,8 +86,8 @@ class Apis {
 
   static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
     name: 'userinfo',
-    path: '/userinfo',
-    method: 'post',
+    path: '/api/user/{email}',
+    method: 'get',
     params: {
       email: 'admin',
     },
@@ -141,11 +141,25 @@ class Apis {
         res = api.errorData || Apis.error
       }
     } else {
-      console.debug('use real api: ', api.name, params)
+      let finalPath = api.path
+      if (params) {
+        Object.entries(params).forEach(([key, value]) => {
+          finalPath = finalPath.replace(`{${key}}`, String(value))
+        })
+      }
+      console.debug('use real api: ', finalPath, params)
       if (raw) {
-        res = (await rawService.post(api.path, params)).data
+        if (api.method === 'get' || api.method === 'delete') {
+          res = (await rawService[api.method](finalPath, {})).data
+        } else {
+          res = (await rawService[api.method](finalPath, params)).data
+        }
       } else {
-        res = (await generalService.post(api.path, params)).data
+        if (api.method === 'get' || api.method === 'delete') {
+          res = (await generalService[api.method](finalPath, {})).data
+        } else {
+          res = (await generalService[api.method](finalPath, params)).data
+        }
       }
     }
     console.debug('res: ', res)
