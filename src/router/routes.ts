@@ -1,8 +1,8 @@
 import type { RouteRecordRaw } from 'vue-router'
-import UserHome from '@/pages/protected/UserHome.vue'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
-import { HomeFilled, Tools, Management } from '@element-plus/icons-vue'
+import { HomeFilled, Tools, Management, UserFilled } from '@element-plus/icons-vue'
+import UserManagement from '@/pages/protected/UserManagement.vue'
 
 class RouteBase {
   static readonly isRouteBase = true
@@ -67,50 +67,50 @@ class RouteBase {
   }
 }
 
-class ManagementRoutes extends RouteBase {
-  static readonly user: RouteRecordRaw = {
-    path: 'user',
-    name: 'userManagement',
-    component: () => import('@/pages/protected/management/UserManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '用户管理',
-    },
-  }
-  static readonly role: RouteRecordRaw = {
-    path: 'role',
-    name: 'roleManagement',
-    component: () => import('@/pages/protected/management/RoleManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '角色管理',
-    },
-  }
-  static readonly management: RouteRecordRaw = {
-    path: 'permission',
-    name: 'permissionManagement',
-    component: () => import('@/pages/protected/management/PermissionManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '权限管理',
-    },
-  }
+// class ManagementRoutes extends RouteBase {
+//   static readonly user: RouteRecordRaw = {
+//     path: 'user',
+//     name: 'userManagement',
+//     component: () => import('@/pages/protected/management/UserManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '用户管理',
+//     },
+//   }
+//   static readonly role: RouteRecordRaw = {
+//     path: 'role',
+//     name: 'roleManagement',
+//     component: () => import('@/pages/protected/management/RoleManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '角色管理',
+//     },
+//   }
+//   static readonly management: RouteRecordRaw = {
+//     path: 'permission',
+//     name: 'permissionManagement',
+//     component: () => import('@/pages/protected/management/PermissionManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '权限管理',
+//     },
+//   }
 
-  static readonly SELF: RouteRecordRaw = {
-    path: '/management',
-    name: 'management',
-    redirect: '/management/user',
-    children: [],
-    meta: {
-      icon: Management,
-      cnName: '管理中心',
-      inTour: true,
-    },
-  }
-}
+//   static readonly SELF: RouteRecordRaw = {
+//     path: '/management',
+//     name: 'management',
+//     redirect: '/management/user',
+//     children: [],
+//     meta: {
+//       icon: Management,
+//       cnName: '管理中心',
+//       inTour: true,
+//     },
+//   }
+// }
 
 class AppRoutes extends RouteBase {
   static readonly error: RouteRecordRaw = {
@@ -157,34 +157,34 @@ class BasicRoutes extends RouteBase {
 }
 
 class ProtectedRoutes extends RouteBase {
-  static readonly home: RouteRecordRaw = {
-    path: '/userHome',
-    name: 'userHome',
-    component: UserHome,
+  static readonly setting: RouteRecordRaw = {
+    path: '/ticketManagement',
+    name: 'ticketManagement',
+    component: () => import('@/pages/protected/TicketMangement.vue'),
     meta: {
       requiresAuth: true,
       permissionControl: false,
       icon: HomeFilled,
-      cnName: '用户主页',
+      cnName: '工单管理',
     },
   }
-  static readonly setting: RouteRecordRaw = {
-    path: '/userSetting',
-    name: 'userSetting',
-    component: () => import('@/pages/protected/UserSetting.vue'),
+  static readonly home: RouteRecordRaw = {
+    path: '/userManagement',
+    name: 'userManagement',
+    component: UserManagement,
     meta: {
       requiresAuth: true,
       permissionControl: false,
-      icon: Tools,
-      cnName: '用户设置',
+      icon: UserFilled,
+      cnName: '用户管理',
     },
   }
-  static readonly management = ManagementRoutes
+  // static readonly management = ManagementRoutes
 
   static readonly SELF: RouteRecordRaw = {
     path: '/',
     name: 'protected',
-    redirect: '/userHome',
+    redirect: '/ticketManagement',
     component: Protected,
     children: [],
   }
