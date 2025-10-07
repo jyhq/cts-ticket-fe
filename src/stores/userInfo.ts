@@ -11,12 +11,15 @@ export default defineStore(STORE_KEYS.USER_STORE, {
     email: localCache.get<string>(STORE_KEYS.USERNAME) || '',
     userInfo: localCache.get<UserInfo>(STORE_KEYS.USERINFO) || null,
     lastUpdateTime: localCache.get<number>(STORE_KEYS.USER_LAST_UPDATE_TIME) || 0,
+    userList: localCache.get<UserInfo[]>(STORE_KEYS.USER_LIST) || [],
   }),
 
   getters: {
     isAuthenticated: (state) => !!state.accessToken,
     isAdmin: (state) => state.userInfo?.role === 'admin',
     isExpired: (state) => Date.now() - state.lastUpdateTime > 1000 * 60 * 30,
+    menu: (state) =>
+      state.userList.length > 0 ? (Object.keys(state.userList[0]) as (keyof UserInfo)[]) : [],
   },
 
   actions: {
@@ -39,6 +42,15 @@ export default defineStore(STORE_KEYS.USER_STORE, {
       localCache.set(STORE_KEYS.USERINFO, userinfo)
       localCache.set(STORE_KEYS.USER_LAST_UPDATE_TIME, Date.now())
       return userinfo
+    },
+
+    async getList() {
+      if (!this.accessToken) return
+
+      const list = (await userApi.getList()).data
+      this.userList = list
+      localCache.set(STORE_KEYS.USER_LIST, list)
+      return list
     },
 
     async getAccessToken() {

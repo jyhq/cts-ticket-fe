@@ -7,7 +7,7 @@ import {
 } from '@/types/response'
 
 async function createTicket(params: CreateTicketParams): Promise<TicketCreateResponse> {
-  const res = await Apis.useMockApi(Apis.create, params)
+  const res = await Apis.useMockApi(Apis.createTicket, params)
   return TicketCreateResponseSchema.parse(res)
 }
 

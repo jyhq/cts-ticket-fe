@@ -4,10 +4,12 @@ import {
   LoginResponseSchema,
   RoleInfoResponseSchema,
   UserInfoResponseSchema,
+  UserListResponseSchema,
   type JsonResponse,
   type LoginResponse,
   type RoleInfoResponse,
   type UserInfoResponse,
+  type UserListResponse,
 } from '@/types/response'
 
 async function login(params: LoginParams): Promise<LoginResponse> {
@@ -35,10 +37,16 @@ async function getRoleInfo(params: RoleInfoParams): Promise<RoleInfoResponse> {
   return RoleInfoResponseSchema.parse(res)
 }
 
+async function getList(): Promise<UserListResponse> {
+  const res = await Apis.useMockApi(Apis.userList, null)
+  return UserListResponseSchema.parse(res)
+}
+
 export const userApi = {
   login,
   refreshToken,
   logout,
   getUserInfo,
   getRoleInfo,
+  getList,
 }

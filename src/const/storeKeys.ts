@@ -5,6 +5,7 @@ export default {
   ACCESS_TOKEN: 'accessToken',
   REFRESH_TOKEN: 'refreshToken',
   USER_LAST_UPDATE_TIME: 'userLastUpdateTime',
+  USER_LIST: 'userList',
 
   ROLE_STORE: 'roleStore',
   ROLE_PERMISSION: 'rolePermission',

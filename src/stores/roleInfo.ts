@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { localCache } from './cache'
-import { userApi } from '@/api/user'
 import { STORE_KEYS } from '@/const'
 import { ProtectedRoutes } from '@/router'
 
@@ -15,26 +14,31 @@ export default defineStore(STORE_KEYS.ROLE_STORE, {
   },
 
   actions: {
-    async generateRoutes(roles: string[]): Promise<string[]> {
-      const permissions: string[] = []
-
-      for (const role of roles) {
-        const roleInfo = (await userApi.getRoleInfo({ name: role })).data
-        permissions.push(...roleInfo.insidePermissions)
+    async generateRoutes(role: string): Promise<string[]> {
+      let permissions: string[] = []
+      if (role === 'admin') {
+        permissions = ['ticketManagement', 'userManagement']
+      } else {
+        permissions = ['ticketManagement']
       }
       this.permissions = permissions
       this.lastUpdateTime = Date.now()
       localCache.set(STORE_KEYS.ROLE_PERMISSION, permissions)
       localCache.set(STORE_KEYS.ROLE_LAST_UPDATE_TIME, this.lastUpdateTime)
       console.debug(STORE_KEYS.ROLE_PERMISSION, permissions)
+      console.debug('permissions', this.permissions)
+      this.refreshProtectedRoutes()
       return permissions
     },
 
     refreshProtectedRoutes() {
+      console.debug('refreshProtectedRoutes', this.permissions)
       ProtectedRoutes.getRouteByName(this.permissions)
     },
 
     reset() {
+      localCache.remove(STORE_KEYS.ROLE_PERMISSION)
+      localCache.remove(STORE_KEYS.ROLE_LAST_UPDATE_TIME)
       this.$reset()
     },
   },

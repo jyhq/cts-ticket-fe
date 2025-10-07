@@ -17,7 +17,7 @@ class storeActions {
   static async login(credentials: { email: string; password: string }) {
     await useUserStore().login(credentials)
     await useUserStore().getUserInfo()
-    // await useRoleStore().generateRoutes(useUserStore().roles)
+    await useRoleStore().generateRoutes(useUserStore().userInfo?.role || '')
 
     const router = getRouter()
     router.push(usePageStore().sideActive)
@@ -26,6 +26,9 @@ class storeActions {
   static async logout() {
     await useUserStore().logout()
     await useRoleStore().reset()
+    await usePageStore().reset()
+    await useThemeStore().reset()
+
     const router = getRouter()
     router.push(BasicRoutes.login)
   }
@@ -36,6 +39,10 @@ class storeActions {
 
   static async getTicketList() {
     await useTicketStore().getList()
+  }
+
+  static async getUserList() {
+    await useUserStore().getList()
   }
 }
 

@@ -2,7 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
 import { HomeFilled, UserFilled } from '@element-plus/icons-vue'
-import UserManagement from '@/pages/protected/UserManagement.vue'
+import TicketManagement from '@/pages/protected/TicketManagement.vue'
 
 class RouteBase {
   static readonly isRouteBase = true
@@ -20,6 +20,7 @@ class RouteBase {
       )
   }
   static getRouteByName(names: string[]): void {
+    console.debug('getRouteByName', names)
     this.SELF.children = []
     for (const [key, value] of Object.entries(this)) {
       if (value instanceof Object) {
@@ -156,10 +157,10 @@ class BasicRoutes extends RouteBase {
 }
 
 class ProtectedRoutes extends RouteBase {
-  static readonly setting: RouteRecordRaw = {
+  static readonly home: RouteRecordRaw = {
     path: '/ticketManagement',
     name: 'ticketManagement',
-    component: () => import('@/pages/protected/TicketMangement.vue'),
+    component: TicketManagement,
     meta: {
       requiresAuth: true,
       permissionControl: false,
@@ -167,13 +168,13 @@ class ProtectedRoutes extends RouteBase {
       cnName: '工单管理',
     },
   }
-  static readonly home: RouteRecordRaw = {
+  static readonly user: RouteRecordRaw = {
     path: '/userManagement',
     name: 'userManagement',
-    component: UserManagement,
+    component: () => import('@/pages/protected/UserManagement.vue'),
     meta: {
       requiresAuth: true,
-      permissionControl: false,
+      permissionControl: true,
       icon: UserFilled,
       cnName: '用户管理',
     },

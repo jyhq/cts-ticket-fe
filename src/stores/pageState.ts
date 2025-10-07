@@ -48,6 +48,10 @@ export default defineStore(STORE_KEYS.PAGE_STORE, {
     },
 
     reset() {
+      localCache.remove(STORE_KEYS.PAGE_SIDE_TEXT_SHOW)
+      localCache.remove(STORE_KEYS.PAGE_SIDE_OPEN)
+      localCache.remove(STORE_KEYS.PAGE_SIDE_ACTIVE)
+      localCache.remove(STORE_KEYS.PAGE_LANG_ACTIVE)
       this.$reset()
     },
   },

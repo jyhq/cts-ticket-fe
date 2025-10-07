@@ -6,6 +6,7 @@ import type {
   TicketCreateResponse,
   TicketListResponse,
   UserInfoResponse,
+  UserListResponse,
 } from '@/types/response'
 import { rawService, generalService } from '@/utils/requests'
 import { sleep } from '@/utils/time'
@@ -105,6 +106,29 @@ class Apis {
     },
   }
 
+  static readonly userList: ApiMeta<null, UserListResponse> = {
+    name: 'userList',
+    path: '/api/user/list',
+    method: 'get',
+    params: null,
+    successData: {
+      code: 0,
+      message: 'success',
+      data: [
+        {
+          email: 'a@test.com',
+          avatar: 'https://avatars.githubusercontent.com/u/0',
+          role: 'admin',
+        },
+        {
+          email: 'b@test.com',
+          avatar: 'https://avatars.githubusercontent.com/u/0',
+          role: 'admin',
+        },
+      ],
+    },
+  }
+
   static readonly roleInfo: ApiMeta<RoleInfoParams, RoleInfoResponse> = {
     name: 'roleInfo',
     path: '/roleInfo',
@@ -123,7 +147,7 @@ class Apis {
     },
   }
 
-  static readonly create: ApiMeta<CreateTicketParams, TicketCreateResponse> = {
+  static readonly createTicket: ApiMeta<CreateTicketParams, TicketCreateResponse> = {
     name: 'create',
     path: '/api/ticket/create',
     method: 'post',
