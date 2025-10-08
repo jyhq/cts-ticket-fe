@@ -8,7 +8,7 @@ import { ref } from 'vue'
 
 export default defineStore(STORE_KEYS.PAGE_STORE, {
   state: () => ({
-    sideTextShow: localCache.get<boolean>(STORE_KEYS.PAGE_SIDE_TEXT_SHOW) || false,
+    sideTextShow: (localCache.get<boolean>(STORE_KEYS.PAGE_SIDE_TEXT_SHOW) ?? true) as boolean,
     sideOpen: localCache.get<boolean>(STORE_KEYS.PAGE_SIDE_OPEN) || false,
     sideActive: localCache.get<string>(STORE_KEYS.PAGE_SIDE_ACTIVE) || ProtectedRoutes.home.path,
 
