@@ -1,8 +1,12 @@
+import { storeActions } from '@/stores'
 import type {
   JsonResponse,
   LoginResponse,
   RoleInfoResponse,
+  TicketCreateResponse,
+  TicketListResponse,
   UserInfoResponse,
+  UserListResponse,
 } from '@/types/response'
 import { rawService, generalService } from '@/utils/requests'
 import { sleep } from '@/utils/time'
@@ -20,19 +24,19 @@ interface ApiMeta<P = unknown, S = unknown> {
 class Apis {
   static readonly login: ApiMeta<LoginParams, LoginResponse> = {
     name: 'login',
-    path: '/login',
+    path: '/v1/user/login',
     method: 'post',
     mockDelay: 3,
     params: {
-      username: 'admin',
+      email: 'admin',
       password: 'admin@123456',
     },
     successData: {
       code: 0,
       message: 'success',
       data: {
-        accessToken: '123456',
-        refreshToken: '123456',
+        token: '123456',
+        // refreshToken: '123456',
       },
     },
   }
@@ -49,24 +53,27 @@ class Apis {
       code: 0,
       message: 'success',
       data: {
-        accessToken: '123456',
-        refreshToken: '123456',
+        token: '123456',
+        // refreshToken: '123456',
       },
     },
   }
 
-  static readonly register: ApiMeta<LoginParams, JsonResponse> = {
+  static readonly register: ApiMeta<UserRegisterParams, LoginResponse> = {
     name: 'register',
-    path: '/register',
+    path: '/v1/user/register',
     method: 'post',
     params: {
-      username: 'admin',
+      email: 'admin',
       password: '123456',
+      role: 'user',
     },
     successData: {
       code: 0,
       message: 'success',
-      data: {},
+      data: {
+        token: '123456',
+      },
     },
   }
 
@@ -75,7 +82,7 @@ class Apis {
     path: '/logout',
     method: 'post',
     params: {
-      username: 'admin',
+      email: 'admin',
     },
     successData: {
       code: 0,
@@ -84,21 +91,77 @@ class Apis {
     },
   }
 
+  static readonly userDelete: ApiMeta<LogoutParams, JsonResponse> = {
+    name: 'userDelete',
+    path: '/v1/user/{email}',
+    method: 'delete',
+    params: {
+      email: 'admin',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
+  static readonly userUpdate: ApiMeta<UserUpdateParams, JsonResponse> = {
+    name: 'userUpdate',
+    path: '/v1/user/',
+    method: 'put',
+    params: {
+      email: 'admin',
+      role: 'user',
+      deleted: false,
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
   static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
     name: 'userinfo',
-    path: '/userinfo',
-    method: 'post',
+    path: '/v1/user/{email}',
+    method: 'get',
     params: {
-      username: 'admin',
+      email: 'admin',
     },
     successData: {
       code: 0,
       message: 'success',
       data: {
-        username: 'admin',
+        email: 'admin',
         avatar: 'https://avatars.githubusercontent.com/u/0',
-        roles: ['admin'],
+        deleted: false,
+        role: 'user',
       },
+    },
+  }
+
+  static readonly userList: ApiMeta<null, UserListResponse> = {
+    name: 'userList',
+    path: '/v1/user/list',
+    method: 'get',
+    params: null,
+    successData: {
+      code: 0,
+      message: 'success',
+      data: [
+        {
+          email: 'a@test.com',
+          avatar: 'https://avatars.githubusercontent.com/u/0',
+          deleted: false,
+          role: 'admin',
+        },
+        {
+          email: 'b@test.com',
+          avatar: 'https://avatars.githubusercontent.com/u/0',
+          deleted: true,
+          role: 'admin',
+        },
+      ],
     },
   }
 
@@ -120,6 +183,65 @@ class Apis {
     },
   }
 
+  static readonly createTicket: ApiMeta<CreateTicketParams, TicketCreateResponse> = {
+    name: 'create',
+    path: '/v1/ticket/create',
+    method: 'post',
+    params: {
+      price: 100,
+      goods_link: 'https://www.baidu.com',
+      notes: 'notes',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: {
+        ticket_id: '123456',
+      },
+    },
+  }
+
+  static readonly ticketUpdate: ApiMeta<TicketUpdateParams, JsonResponse> = {
+    name: 'ticketUpdate',
+    path: '/v1/ticket/',
+    method: 'put',
+    params: {
+      ticket_id: '123456',
+      price: 100,
+      goods_link: 'https://www.baidu.com',
+      notes: 'notes',
+      status: 'approved',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
+  static readonly ticketList: ApiMeta<null, TicketListResponse> = {
+    name: 'ticketList',
+    path: '/v1/ticket/list',
+    method: 'get',
+    params: null,
+    successData: {
+      code: 0,
+      message: 'success',
+      data: [
+        {
+          ticket_id: '123456',
+          creator: 'admin',
+          price: 100,
+          goods_link: 'https://www.baidu.com',
+          notes: 'notes',
+          created_at: '2023-01-01',
+          updated_at: '2023-01-01',
+          status: 'pending',
+        },
+      ],
+    },
+  }
+
   static readonly error: JsonResponse = {
     code: 500,
     message: 'error',
@@ -132,8 +254,8 @@ class Apis {
     raw: boolean = false,
   ): Promise<S | JsonResponse> {
     let res: S | JsonResponse
-    console.debug('req: ', api.name, params)
-    if (import.meta.env.DEV) {
+    if (import.meta.env.DEV && import.meta.env.VITE_APP_ENV === 'dev') {
+      console.debug('use mock api: ', api.name, params)
       if (JSON.stringify(api.params) === JSON.stringify(params)) {
         await sleep(api.mockDelay || 1)
         res = api.successData
@@ -141,13 +263,35 @@ class Apis {
         res = api.errorData || Apis.error
       }
     } else {
+      let finalPath = api.path
+      if (params) {
+        Object.entries(params).forEach(([key, value]) => {
+          finalPath = finalPath.replace(`{${key}}`, String(value))
+        })
+      }
+      console.debug('use real api: ', finalPath, params)
       if (raw) {
-        res = (await rawService.post(api.path, params)).data
+        if (api.method === 'get' || api.method === 'delete') {
+          res = (await rawService[api.method](finalPath, {})).data
+        } else {
+          res = (await rawService[api.method](finalPath, params)).data
+        }
       } else {
-        res = (await generalService.post(api.path, params)).data
+        if (api.method === 'get' || api.method === 'delete') {
+          res = (await generalService[api.method](finalPath, {})).data
+        } else {
+          res = (await generalService[api.method](finalPath, params)).data
+        }
       }
     }
     console.debug('res: ', res)
+    const jsonResponse = res as JsonResponse
+    if (jsonResponse.code > 401000 && jsonResponse.code < 401999) {
+      storeActions.logout()
+      throw new Error(jsonResponse.message || 'unknown error')
+    } else if (jsonResponse.code !== 0) {
+      throw new Error(jsonResponse.message || 'unknown error')
+    }
     return res
   }
 }

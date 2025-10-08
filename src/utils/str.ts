@@ -53,6 +53,14 @@ class RePattern {
     p: /^(?=.*[!@#$%^&*])[\w!@#$%^&*]{8,}$/,
     m: 'en and num, and at least one special char between !@#$%^&*, length at least 8',
   }
+  public static readonly simplePassword: RePatternInstance = {
+    p: /^.{6,}$/,
+    m: 'length at least 6',
+  }
+  public static readonly email: RePatternInstance = {
+    p: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    m: 'must be a valid email address',
+  }
 }
 
 export { getUniqueId, RePattern }

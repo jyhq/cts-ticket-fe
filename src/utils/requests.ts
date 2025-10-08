@@ -7,11 +7,12 @@ import axios, {
 } from 'axios'
 import { AppRoutes, BasicRoutes, getRouter } from '@/router'
 
-import { ERROR_CODES } from '@/const'
+import { ERROR_CODES, STORE_KEYS } from '@/const'
 import { HTTP_SETTING } from '@/settings'
 import { getUniqueId } from './str'
 import type { FileResponse, JsonResponse } from '@/types/response'
 import { storeActions, useUserStore } from '@/stores'
+import { sessionCache } from '@/stores/cache'
 
 function getDownFilename(response: AxiosResponse) {
   const value = response.headers['content-disposition']
@@ -49,12 +50,12 @@ interface CustomAxiosInstance extends AxiosInstance {
 }
 
 const rawService: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // baseURL: import.meta.env.VITE_BACKEND_BASE_URL,
   timeout: HTTP_SETTING.TIMEOUT,
 })
 
 const generalService: CustomAxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // baseURL: import.meta.env.VITE_BACKEND_BASE_URL,
   timeout: HTTP_SETTING.TIMEOUT,
   headers: HTTP_SETTING.DEFAULT_HEADERS,
 }) as CustomAxiosInstance
@@ -76,7 +77,8 @@ generalService.upload = function <T = unknown>(
 
 generalService.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = sessionStorage.getItem('token')
+    const token = sessionCache.get<string>(STORE_KEYS.ACCESS_TOKEN)
+    console.debug('request', config.url, config.method, config.data, token)
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }

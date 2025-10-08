@@ -25,6 +25,8 @@ export default defineStore(STORE_KEYS.THEME_PRIMARY, {
     },
 
     reset() {
+      localCache.remove(STORE_KEYS.THEME_PRIMARY)
+      localCache.remove(STORE_KEYS.THEME_LIST)
       this.$reset()
     },
   },

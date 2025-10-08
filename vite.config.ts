@@ -38,10 +38,10 @@ export default defineConfig(({ mode }) => {
       port: env.VITE_APP_PORT,
       open: true,
       proxy: {
-        '/api': {
+        '/v1': {
           target: env.VITE_BACKEND_BASE_URL,
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
+          rewrite: (path) => path.replace(/^\/v1/, ''),
         },
       },
     },

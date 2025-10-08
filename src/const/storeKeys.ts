@@ -5,10 +5,14 @@ export default {
   ACCESS_TOKEN: 'accessToken',
   REFRESH_TOKEN: 'refreshToken',
   USER_LAST_UPDATE_TIME: 'userLastUpdateTime',
+  USER_LIST: 'userList',
 
   ROLE_STORE: 'roleStore',
   ROLE_PERMISSION: 'rolePermission',
   ROLE_LAST_UPDATE_TIME: 'roleLastUpdateTime',
+
+  TICKET_STORE: 'ticketStore',
+  TICKET_LIST: 'ticketList',
 
   THEME_STORE: 'themeStore',
   THEME_PRIMARY: 'themePrimary',

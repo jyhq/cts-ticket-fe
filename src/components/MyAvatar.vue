@@ -11,9 +11,7 @@
       </div>
     </template>
     <template #actions>
-      <div class="content">
-        {{ userStore.userInfo?.username }} | {{ userStore.userInfo?.roles.join(', ') }}
-      </div>
+      <div class="content">{{ userStore.userInfo?.email }} | {{ userStore.userInfo?.role }}</div>
     </template>
   </el-popconfirm>
 </template>

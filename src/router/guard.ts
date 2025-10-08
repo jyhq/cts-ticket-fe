@@ -1,10 +1,10 @@
 import { useUserStore } from '@/stores'
-import { type NavigationGuardNext, type RouteLocationNormalized, type Router } from 'vue-router'
+import { type NavigationGuardNext, type RouteLocationNormalized } from 'vue-router'
 import routes from './routes'
 import routers from './router.core'
 
 export default function () {
-  const AppRoutes = routes.AppRoutes
+  // const AppRoutes = routes.AppRoutes
   const BasicRoutes = routes.BasicRoutes
   const ProtectedRoutes = routes.ProtectedRoutes
   const router = routers.getRouter()
@@ -28,5 +28,5 @@ export default function () {
     },
   )
 
-  router.afterEach((to: RouteLocationNormalized) => {})
+  router.afterEach(() => {})
 }

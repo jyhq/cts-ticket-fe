@@ -1,8 +1,8 @@
 import type { RouteRecordRaw } from 'vue-router'
-import UserHome from '@/pages/protected/UserHome.vue'
 import Basic from '@/layouts/BasicLayout.vue'
 import Protected from '@/layouts/ProtectedLayout.vue'
-import { HomeFilled, Tools, Management } from '@element-plus/icons-vue'
+import { HomeFilled, UserFilled } from '@element-plus/icons-vue'
+import TicketManagement from '@/pages/protected/TicketManagement.vue'
 
 class RouteBase {
   static readonly isRouteBase = true
@@ -20,6 +20,7 @@ class RouteBase {
       )
   }
   static getRouteByName(names: string[]): void {
+    console.debug('getRouteByName', names)
     this.SELF.children = []
     for (const [key, value] of Object.entries(this)) {
       if (value instanceof Object) {
@@ -38,9 +39,8 @@ class RouteBase {
 
   static getRouteNameMap(metaKey?: string): Record<string, string> {
     const result: Record<string, string> = {}
-    const routeClass = this
     function traverse(routeClass: typeof RouteBase) {
-      for (const [key, value] of Object.entries(routeClass)) {
+      for (const [, value] of Object.entries(routeClass)) {
         if (value instanceof Object) {
           if (value.isRouteBase) {
             traverse(value)
@@ -55,7 +55,7 @@ class RouteBase {
         }
       }
     }
-    traverse(routeClass)
+    traverse(this)
     console.debug('route name map: ', result)
     return result
   }
@@ -67,50 +67,50 @@ class RouteBase {
   }
 }
 
-class ManagementRoutes extends RouteBase {
-  static readonly user: RouteRecordRaw = {
-    path: 'user',
-    name: 'userManagement',
-    component: () => import('@/pages/protected/management/UserManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '用户管理',
-    },
-  }
-  static readonly role: RouteRecordRaw = {
-    path: 'role',
-    name: 'roleManagement',
-    component: () => import('@/pages/protected/management/RoleManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '角色管理',
-    },
-  }
-  static readonly management: RouteRecordRaw = {
-    path: 'permission',
-    name: 'permissionManagement',
-    component: () => import('@/pages/protected/management/PermissionManagement.vue'),
-    meta: {
-      requiresAuth: true,
-      permissionControl: true,
-      cnName: '权限管理',
-    },
-  }
+// class ManagementRoutes extends RouteBase {
+//   static readonly user: RouteRecordRaw = {
+//     path: 'user',
+//     name: 'userManagement',
+//     component: () => import('@/pages/protected/management/UserManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '用户管理',
+//     },
+//   }
+//   static readonly role: RouteRecordRaw = {
+//     path: 'role',
+//     name: 'roleManagement',
+//     component: () => import('@/pages/protected/management/RoleManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '角色管理',
+//     },
+//   }
+//   static readonly management: RouteRecordRaw = {
+//     path: 'permission',
+//     name: 'permissionManagement',
+//     component: () => import('@/pages/protected/management/PermissionManagement.vue'),
+//     meta: {
+//       requiresAuth: true,
+//       permissionControl: true,
+//       cnName: '权限管理',
+//     },
+//   }
 
-  static readonly SELF: RouteRecordRaw = {
-    path: '/management',
-    name: 'management',
-    redirect: '/management/user',
-    children: [],
-    meta: {
-      icon: Management,
-      cnName: '管理中心',
-      inTour: true,
-    },
-  }
-}
+//   static readonly SELF: RouteRecordRaw = {
+//     path: '/management',
+//     name: 'management',
+//     redirect: '/management/user',
+//     children: [],
+//     meta: {
+//       icon: Management,
+//       cnName: '管理中心',
+//       inTour: true,
+//     },
+//   }
+// }
 
 class AppRoutes extends RouteBase {
   static readonly error: RouteRecordRaw = {
@@ -158,33 +158,33 @@ class BasicRoutes extends RouteBase {
 
 class ProtectedRoutes extends RouteBase {
   static readonly home: RouteRecordRaw = {
-    path: '/userHome',
-    name: 'userHome',
-    component: UserHome,
+    path: '/ticketManagement',
+    name: 'ticketManagement',
+    component: TicketManagement,
     meta: {
       requiresAuth: true,
       permissionControl: false,
       icon: HomeFilled,
-      cnName: '用户主页',
+      cnName: '工单管理',
     },
   }
-  static readonly setting: RouteRecordRaw = {
-    path: '/userSetting',
-    name: 'userSetting',
-    component: () => import('@/pages/protected/UserSetting.vue'),
+  static readonly user: RouteRecordRaw = {
+    path: '/userManagement',
+    name: 'userManagement',
+    component: () => import('@/pages/protected/UserManagement.vue'),
     meta: {
       requiresAuth: true,
-      permissionControl: false,
-      icon: Tools,
-      cnName: '用户设置',
+      permissionControl: true,
+      icon: UserFilled,
+      cnName: '用户管理',
     },
   }
-  static readonly management = ManagementRoutes
+  // static readonly management = ManagementRoutes
 
   static readonly SELF: RouteRecordRaw = {
     path: '/',
     name: 'protected',
-    redirect: '/userHome',
+    redirect: '/ticketManagement',
     component: Protected,
     children: [],
   }
