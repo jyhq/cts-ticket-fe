@@ -28,3 +28,11 @@ interface CreateTicketParams<T = unknown> {
   goods_link: string
   notes?: string | null
 }
+
+interface TicketUpdateParams<T = unknown> {
+  ticket_id: string
+  price: number
+  goods_link: string
+  notes?: string | null
+  status: string
+}

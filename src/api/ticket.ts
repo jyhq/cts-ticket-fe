@@ -11,6 +11,11 @@ async function createTicket(params: CreateTicketParams): Promise<TicketCreateRes
   return TicketCreateResponseSchema.parse(res)
 }
 
+async function updateTicket(params: TicketUpdateParams): Promise<number> {
+  const res = await Apis.useMockApi(Apis.ticketUpdate, params)
+  return res.data
+}
+
 async function getTicketList(): Promise<TicketListResponse> {
   const res = await Apis.useMockApi(Apis.ticketList, null)
   return TicketListResponseSchema.parse(res)
@@ -19,4 +24,5 @@ async function getTicketList(): Promise<TicketListResponse> {
 export const ticketApi = {
   getTicketList,
   createTicket,
+  updateTicket,
 }

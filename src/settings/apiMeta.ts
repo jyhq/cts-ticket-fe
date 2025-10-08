@@ -198,6 +198,24 @@ class Apis {
     },
   }
 
+  static readonly ticketUpdate: ApiMeta<TicketUpdateParams, JsonResponse> = {
+    name: 'ticketUpdate',
+    path: '/api/ticket/',
+    method: 'put',
+    params: {
+      ticket_id: '123456',
+      price: 100,
+      goods_link: 'https://www.baidu.com',
+      notes: 'notes',
+      status: 'approved',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
   static readonly ticketList: ApiMeta<null, TicketListResponse> = {
     name: 'ticketList',
     path: '/api/ticket/list',

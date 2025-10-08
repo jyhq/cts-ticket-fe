@@ -8,7 +8,13 @@
       :label="item"
       min-width="200"
     />
-    <el-table-column fixed="right" prop="action" label="action" min-width="250">
+    <el-table-column
+      v-if="userStore.userInfo?.role === 'admin'"
+      fixed="right"
+      prop="action"
+      label="action"
+      min-width="250"
+    >
       <template #default="scope">
         <slot name="actions" :row="scope.row" :index="scope.$index"></slot>
       </template>
@@ -17,6 +23,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useUserStore } from '@/stores'
+
+const userStore = useUserStore()
+
 defineProps({
   data: {
     type: Array as () => unknown[],
