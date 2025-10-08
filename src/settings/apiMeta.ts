@@ -24,7 +24,7 @@ interface ApiMeta<P = unknown, S = unknown> {
 class Apis {
   static readonly login: ApiMeta<LoginParams, LoginResponse> = {
     name: 'login',
-    path: '/api/user/login',
+    path: '/v1/user/login',
     method: 'post',
     mockDelay: 3,
     params: {
@@ -61,7 +61,7 @@ class Apis {
 
   static readonly register: ApiMeta<UserRegisterParams, LoginResponse> = {
     name: 'register',
-    path: '/api/user/register',
+    path: '/v1/user/register',
     method: 'post',
     params: {
       email: 'admin',
@@ -93,7 +93,7 @@ class Apis {
 
   static readonly userDelete: ApiMeta<LogoutParams, JsonResponse> = {
     name: 'userDelete',
-    path: '/api/user/{email}',
+    path: '/v1/user/{email}',
     method: 'delete',
     params: {
       email: 'admin',
@@ -107,7 +107,7 @@ class Apis {
 
   static readonly userUpdate: ApiMeta<UserUpdateParams, JsonResponse> = {
     name: 'userUpdate',
-    path: '/api/user/',
+    path: '/v1/user/',
     method: 'put',
     params: {
       email: 'admin',
@@ -123,7 +123,7 @@ class Apis {
 
   static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
     name: 'userinfo',
-    path: '/api/user/{email}',
+    path: '/v1/user/{email}',
     method: 'get',
     params: {
       email: 'admin',
@@ -142,7 +142,7 @@ class Apis {
 
   static readonly userList: ApiMeta<null, UserListResponse> = {
     name: 'userList',
-    path: '/api/user/list',
+    path: '/v1/user/list',
     method: 'get',
     params: null,
     successData: {
@@ -185,7 +185,7 @@ class Apis {
 
   static readonly createTicket: ApiMeta<CreateTicketParams, TicketCreateResponse> = {
     name: 'create',
-    path: '/api/ticket/create',
+    path: '/v1/ticket/create',
     method: 'post',
     params: {
       price: 100,
@@ -203,7 +203,7 @@ class Apis {
 
   static readonly ticketUpdate: ApiMeta<TicketUpdateParams, JsonResponse> = {
     name: 'ticketUpdate',
-    path: '/api/ticket/',
+    path: '/v1/ticket/',
     method: 'put',
     params: {
       ticket_id: '123456',
@@ -221,7 +221,7 @@ class Apis {
 
   static readonly ticketList: ApiMeta<null, TicketListResponse> = {
     name: 'ticketList',
-    path: '/api/ticket/list',
+    path: '/v1/ticket/list',
     method: 'get',
     params: null,
     successData: {
