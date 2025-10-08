@@ -20,6 +20,7 @@ const LoginDataSchema = z.object({
 const UserInfoSchema = z.object({
   email: z.string(),
   role: z.string(),
+  deleted: z.boolean().default(false),
   avatar: z.string().default(''),
 })
 

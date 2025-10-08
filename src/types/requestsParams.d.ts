@@ -3,6 +3,12 @@ interface LoginParams<T = unknown> {
   password: string
 }
 
+interface UserUpdateParams<T = unknown> {
+  email: string
+  role: string
+  deleted: boolean
+}
+
 interface UserInfoParams<T = unknown> {
   email: string
 }

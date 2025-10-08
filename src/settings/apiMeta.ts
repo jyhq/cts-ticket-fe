@@ -88,6 +88,36 @@ class Apis {
     },
   }
 
+  static readonly userDelete: ApiMeta<LogoutParams, JsonResponse> = {
+    name: 'userDelete',
+    path: '/api/user/{email}',
+    method: 'delete',
+    params: {
+      email: 'admin',
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
+  static readonly userUpdate: ApiMeta<UserUpdateParams, JsonResponse> = {
+    name: 'userUpdate',
+    path: '/api/user/',
+    method: 'put',
+    params: {
+      email: 'admin',
+      role: 'user',
+      deleted: false,
+    },
+    successData: {
+      code: 0,
+      message: 'success',
+      data: 1,
+    },
+  }
+
   static readonly userinfo: ApiMeta<LogoutParams, UserInfoResponse> = {
     name: 'userinfo',
     path: '/api/user/{email}',
@@ -101,6 +131,7 @@ class Apis {
       data: {
         email: 'admin',
         avatar: 'https://avatars.githubusercontent.com/u/0',
+        deleted: false,
         role: 'user',
       },
     },
@@ -118,11 +149,13 @@ class Apis {
         {
           email: 'a@test.com',
           avatar: 'https://avatars.githubusercontent.com/u/0',
+          deleted: false,
           role: 'admin',
         },
         {
           email: 'b@test.com',
           avatar: 'https://avatars.githubusercontent.com/u/0',
+          deleted: true,
           role: 'admin',
         },
       ],
