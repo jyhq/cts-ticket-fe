@@ -27,6 +27,11 @@ async function logout(params: LogoutParams): Promise<JsonResponse> {
   return JsonResponseSchema.parse(res)
 }
 
+async function userRegister(params: UserRegisterParams): Promise<LoginResponse> {
+  const res = await Apis.useMockApi(Apis.register, params, true)
+  return LoginResponseSchema.parse(res)
+}
+
 async function userDelete(params: UserInfoParams): Promise<JsonResponse> {
   const res = await Apis.useMockApi(Apis.userDelete, params)
   return JsonResponseSchema.parse(res)
@@ -61,4 +66,5 @@ export const userApi = {
   getUserInfo,
   getRoleInfo,
   getList,
+  userRegister,
 }

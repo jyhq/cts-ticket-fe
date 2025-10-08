@@ -2,7 +2,7 @@
   "login": {
     "username": "username",
     "password": "password",
-    "submit": "Submit",
+    "submit": "login / register",
     "nameRequired": "Please enter your username",
     "passwdRequired": "Please enter your password",
     "nameRule": "username should comply with the rules:",

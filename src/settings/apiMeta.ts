@@ -59,18 +59,21 @@ class Apis {
     },
   }
 
-  static readonly register: ApiMeta<LoginParams, JsonResponse> = {
+  static readonly register: ApiMeta<UserRegisterParams, LoginResponse> = {
     name: 'register',
-    path: '/register',
+    path: '/api/user/register',
     method: 'post',
     params: {
       email: 'admin',
       password: '123456',
+      role: 'user',
     },
     successData: {
       code: 0,
       message: 'success',
-      data: {},
+      data: {
+        token: '123456',
+      },
     },
   }
 
@@ -285,6 +288,7 @@ class Apis {
     const jsonResponse = res as JsonResponse
     if (jsonResponse.code > 401000 && jsonResponse.code < 401999) {
       storeActions.logout()
+      throw new Error(jsonResponse.message || 'unknown error')
     } else if (jsonResponse.code !== 0) {
       throw new Error(jsonResponse.message || 'unknown error')
     }

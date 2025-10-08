@@ -34,6 +34,16 @@ export default defineStore(STORE_KEYS.USER_STORE, {
       localCache.set(STORE_KEYS.USERNAME, credentials.email)
     },
 
+    async register(credentials: { email: string; password: string; role: string }): Promise<void> {
+      const { token } = (await userApi.userRegister(credentials)).data
+      this.accessToken = token
+      this.refreshToken = ''
+      this.email = credentials.email
+
+      sessionCache.set(STORE_KEYS.ACCESS_TOKEN, token)
+      localCache.set(STORE_KEYS.USERNAME, credentials.email)
+    },
+
     async getUserInfo() {
       if (!this.accessToken) return
 

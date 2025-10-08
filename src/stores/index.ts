@@ -23,6 +23,15 @@ class storeActions {
     router.push(usePageStore().sideActive)
   }
 
+  static async register(credentials: { email: string; password: string; role: string }) {
+    await useUserStore().register(credentials)
+    await useUserStore().getUserInfo()
+    await useRoleStore().generateRoutes(useUserStore().userInfo?.role || '')
+
+    const router = getRouter()
+    router.push(usePageStore().sideActive)
+  }
+
   static async logout() {
     await useUserStore().logout()
     await useRoleStore().reset()
